@@ -1,5 +1,7 @@
 po-uilib
 
+.vscode
+
 /* generated files by java */
 *.jar
 *.class
