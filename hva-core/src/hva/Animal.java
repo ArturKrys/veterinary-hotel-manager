@@ -3,13 +3,17 @@ package hva;
 public class Animal {
     private String _key;
     private String _name;
-    private int _veterinarianCount;
+    private String _specie;
+    private String _habitat;
+    private int _veterinarianCount = 0;
+    private String historial;
 
 
-    public Animal(String key, String name, int veterinarianCount) {
+    public Animal(String key, String name, String specieKey, String historial, String habitatKey) {
         _key = key;
         _name = name;
-        _veterinarianCount = veterinarianCount;
+        _specie = specieKey;
+        _habitat = habitatKey;
     }
 
     /*----------- getters -----------*/
@@ -43,7 +47,7 @@ public class Animal {
     public void registerVaccine(/*Vaccine vaccine*/){};
 
     public int getAdequacy(/*Specie specie*/){return 0;}
-    
+
 
 
 }
