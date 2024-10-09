@@ -1,13 +1,14 @@
 package hva;
 
+import hva.exceptions.DuplicateAnimalKeyException;
+import hva.exceptions.DuplicateSpecieKeyException;
 import hva.exceptions.BadEntryException;
 import hva.exceptions.IllegalEntryException;
+import hva.exceptions.ImportFileException;
 
 import java.io.*;
-import java.util.HashMap;
 import java.util.Map;
-
-import hva.exceptions.ImportFileException; /* copied from DM's video in order to compile the code */
+import java.util.HashMap;
 
 //FIXME import other Java classes
 //FIXME import project classes
@@ -20,8 +21,6 @@ public class Hotel implements Serializable {
     private Map<String, Animal> _animals = new HashMap<>();
     private Map<String, Specie> _species = new HashMap<>();
     private Map<String, Habitat> _habitats = new HashMap<>();
-
-
 
     //FIXME define attributes
     //FIXME define constructor(s)
@@ -61,8 +60,8 @@ public class Hotel implements Serializable {
   private void importFromFields(String[] fields)
           throws BadEntryException, IllegalEntryException {
     switch (fields[0]) {
-      case "ESPÉCIE" -> importEspecie(fields);
-      case "ÁRVORE" -> importArvore(fields);
+      case "ESPÉCIE" -> importSpecie(fields);
+      case "ÁRVORE" -> importTree(fields);
       case "HABITAT" -> importHabitat(fields);
       case "ANIMAL" -> importAnimal(fields);
       case "TRATADOR" -> importEmployee(fields);
@@ -72,18 +71,16 @@ public class Hotel implements Serializable {
     }
   }
 
-  public void importEspecie(String[] fields) throws IllegalEntryException {
+  public void importSpecie(String[] fields) throws IllegalEntryException {
     /* Note: this should never happen since we assume the data of the files are correct */
-    /*
     try {
-
-    } catch () {
+      registerSpecie(fields[1], fields[2]);
+    } catch (DuplicateSpecieKeyException e) {
       throw new IllegalEntryException(fields);
     }
-    */
   }
 
-  public void importArvore(String[] fields) throws IllegalEntryException {
+  public void importTree(String[] fields) throws IllegalEntryException {
     /* Note: this should never happen since we assume the data of the files are correct */
     /*
     try {
@@ -108,8 +105,8 @@ public class Hotel implements Serializable {
   public void importAnimal(String[] fields) throws IllegalEntryException {
     /* Note: this should never happen since we assume the data of the files are correct */
     try {
-      registerAnimal(fields[1], fields[2], fields[3] ,fields[4], fields[5]);
-    } catch (DuplicateAnimalException e) {
+      registerAnimal(fields[1], fields[2], fields[3] ,fields[4]);
+    } catch (DuplicateAnimalKeyException e) {
       throw new IllegalEntryException(fields);
     }
   }
@@ -136,7 +133,14 @@ public class Hotel implements Serializable {
     */
   }
 
-  public void registerEspecie() {}
+  public void registerSpecie(String specieKey, String specieName) throws DuplicateSpecieKeyException{
+    if( _species.containsKey(specieKey)){
+      throw new DuplicateSpecieKeyException(specieKey);
+    }
+
+    Specie specie = new Specie(specieKey, specieName);
+    _species.put(specieKey, specie);
+  }
 
   public void registerArvore() {}
 
@@ -144,15 +148,20 @@ public class Hotel implements Serializable {
 
   public void registerAnimal(String animalKey,
                              String animalName,
-                             String specieKey, /* note: eu acho que aqui seria melhor passar a classse mesmo specie mas idk */
-                             String historial,
+                             String specieKey,
                              String habitatkey)
-      throws DuplicateAnimalException {
+      throws DuplicateAnimalKeyException {
     if( _animals.containsKey(animalKey)){
-      throw new DuplicateAnimalException(animalKey);
+      throw new DuplicateAnimalKeyException(animalKey);
     }
+    if (!_habitats.containsKey(habitatkey)) {/* throw error */}
 
-    Animal newAnimal = new Animal(animalKey, animalName, specieKey, historial, habitatkey);
+    if (!_species.containsKey(specieKey)) {/* criar specie */}
+
+    Specie specie = _species.get(specieKey);
+    Habitat habitat = _habitats.get(habitatkey);
+
+    Animal newAnimal = new Animal(animalKey, animalName, specie, habitat);
     _animals.put(animalKey, newAnimal);
   }
 
