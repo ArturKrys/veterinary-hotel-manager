@@ -1,6 +1,7 @@
 po-uilib
 
 .vscode
+.idea
 
 /* generated files by java */
 *.jar

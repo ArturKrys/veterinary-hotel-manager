@@ -47,16 +47,23 @@ public class HotelManager {
         // FIXME implement serialization method
     }
 
-    /**
-     * Read text input file.
-     *
-     * @param filename name of the text input file
-     * @throws ImportFileException
-     */
-    public void importFile(String filename) throws ImportFileException {
-        _hotel.importFile(filename);
+  /**
+   * Imports data from a plaintext file where each line represents a single
+   * object.
+   *
+   * @param textFile the name or path of the text file to import data from
+   * @throws ImportFileException if any I/O error occurs, such as the file not
+   *                             existing, or if the file contains malformed
+   *                             data
+   */
+  public void importFile(String textFile) throws ImportFileException {
+    try {
+      _hotel.importFile(textFile);
+    } catch (IOException | BadEntryException | IllegalEntryException e) {
+      throw new ImportFileException(textFile);
     }
+  }
 
     public Hotel getHotel() { return _hotel; } /* copied from DM's video in order to compile the code */
-    
+
 }
