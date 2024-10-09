@@ -10,6 +10,9 @@ import hva.exceptions.*;
  */
 public class HotelManager {
 
+     /** Name of file storing current hotel. */
+    private String _filename = "";
+
     /** This is the current hotel. */
     private Hotel _hotel = new Hotel();
 
@@ -37,15 +40,25 @@ public class HotelManager {
         // FIXME implement serialization method
     }
 
-    /**
-     * @param filename name of the file containing the serialized application's state
-     *        to load.
-     * @throws UnavailableFileException if the specified file does not exist or there is
-     *         an error while processing this file.
-     */
-    public void load(String filename) throws UnavailableFileException {
-        // FIXME implement serialization method
+  /**
+   * Loads the application state from the specified file, containing binary data
+   * saved previously by the application. Additionally, stores the file
+   * name/path for future saves using {@link HotelManager#save()}.
+   *
+   * @param fileName the name or path of the file to load from
+   * @throws UnavailableFileException if an input/output error occurs, such as
+   *                                  the file not existing or not having valid
+   *                                  binary data
+   */
+  public void load(String fileName) throws UnavailableFileException {
+    try (ObjectInputStream in = new ObjectInputStream(
+            new BufferedInputStream(new FileInputStream(fileName)))) {
+      _hotel = (Hotel) in.readObject();
+      _filename = fileName;
+    } catch (IOException | ClassNotFoundException e) {
+      throw new UnavailableFileException(fileName);
     }
+  }
 
   /**
    * Imports data from a plaintext file where each line represents a single
