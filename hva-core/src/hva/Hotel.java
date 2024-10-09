@@ -2,6 +2,8 @@ package hva;
 
 import hva.exceptions.DuplicateAnimalKeyException;
 import hva.exceptions.DuplicateSpecieKeyException;
+import hva.exceptions.DuplicateHabitatKeyException;
+import hva.exceptions.DuplicateEmployeeKeyException;
 import hva.exceptions.BadEntryException;
 import hva.exceptions.IllegalEntryException;
 import hva.exceptions.ImportFileException;
@@ -21,6 +23,7 @@ public class Hotel implements Serializable {
     private Map<String, Animal> _animals = new HashMap<>();
     private Map<String, Specie> _species = new HashMap<>();
     private Map<String, Habitat> _habitats = new HashMap<>();
+    private Map<String, Employee> _employees = new HashMap<>();
 
     //FIXME define attributes
     //FIXME define constructor(s)
@@ -93,13 +96,11 @@ public class Hotel implements Serializable {
 
   public void importHabitat(String[] fields) throws IllegalEntryException {
     /* Note: this should never happen since we assume the data of the files are correct */
-    /*
     try {
-
-    } catch () {
+      registerHabitat(fields[1], fields[2], Integer.parseInt(fields[3]), fields[4].split(","));
+    } catch (DuplicateHabitatKeyException e) {
       throw new IllegalEntryException(fields);
     }
-    */
   }
 
   public void importAnimal(String[] fields) throws IllegalEntryException {
@@ -133,6 +134,7 @@ public class Hotel implements Serializable {
     */
   }
 
+
   public void registerSpecie(String specieKey, String specieName) throws DuplicateSpecieKeyException{
     if( _species.containsKey(specieKey)){
       throw new DuplicateSpecieKeyException(specieKey);
@@ -142,9 +144,25 @@ public class Hotel implements Serializable {
     _species.put(specieKey, specie);
   }
 
+
   public void registerArvore() {}
 
-  public void registerHabitat() {}
+
+  public void registerHabitat(String habitatKey,
+                              String habitatName,
+                              int area,
+                              String[] trees)
+      throws DuplicateHabitatKeyException {
+        if( _habitats.containsKey(habitatKey)){
+          throw new DuplicateHabitatKeyException(habitatKey);
+        }
+
+      //não sei se é necessário verificar aqui se as arvores existem ou nao
+
+        Habitat habitat = new Habitat(habitatKey, habitatName, area, trees);
+        _habitats.put(habitatKey, habitat);
+  }
+
 
   public void registerAnimal(String animalKey,
                              String animalName,
@@ -165,8 +183,35 @@ public class Hotel implements Serializable {
     _animals.put(animalKey, newAnimal);
   }
 
-public void registerEmployee(String emplyeeKey, String employeetName, String[] responsabilities){ /* maybe é preciso separar vet e trat, eu não sei eu só preparei as coisas para compilar */ }
+  public void registerGroundskeeper(String employeeKey,
+                                    String employeeName,
+                                    String[] responsabilities) 
+      throws DuplicateEmployeeKeyException {
+      if(_employees.containsKey(employeeKey)){
+        throw new DuplicateEmployeeKeyException(employeeKey);
+      }
 
-public void registerVaccine(){}
+      Groundskeeper groundskeeper = new Groundskeeper(employeeKey, employeeName, responsabilities);
+      _employees.put(employeeKey, groundskeeper);
+    }
 
-}
+
+  public void registerVeterinarian(String employeeKey,
+                                   String employeeName,
+                                   String[] responsabilities)
+      throws DuplicateEmployeeKeyException {
+      if(_employees.containsKey(employeeKey)){
+        throw new DuplicateEmployeeKeyException(employeeKey);
+      }
+
+      Veterinarian veterinarian = new Veterinarian(employeeKey, employeeName, responsabilities);
+      _employees.put(employeeKey, veterinarian);
+    }
+
+
+
+    public void registerVaccine(){}
+
+  }
+
+
