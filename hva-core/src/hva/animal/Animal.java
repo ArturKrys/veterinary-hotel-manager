@@ -1,7 +1,7 @@
-package hva;
+package hva.animal;
 
-import hva.Specie;
-import hva.Habitat;
+import hva.animal.Specie;
+import hva.habitat.Habitat;
 
 import java.io.*;
 
@@ -41,4 +41,9 @@ public class Animal implements Serializable{
     public void registerVaccine(/*Vaccine vaccine*/){};
 
     public int getAdequacy(/*Specie specie*/){return 0;}
+
+    @Override
+    public String toString() {
+        return "ANIMAL|" + _key + "|" + _name + "|" + _specie.getKey() + "|VOID|" + _habitat.getKey();
+    }
 }

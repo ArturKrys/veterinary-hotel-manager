@@ -1,7 +1,7 @@
 package hva.animal;
 
-import hva.Animal;
-import hva.Veterinarian;
+import hva.animal.Animal;
+import hva.employee.Veterinarian;
 
 import java.util.Map;
 import java.util.HashMap;

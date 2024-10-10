@@ -1,7 +1,7 @@
 package hva.employee;
 
-import hva.Habitat;
-import hva.Employee;
+import hva.habitat.Habitat;
+import hva.employee.Employee;
 
 import java.io.Serializable;
 import java.util.Arrays;
@@ -12,11 +12,11 @@ import java.io.*;
 
 public class Groundskeeper extends Employee implements Serializable{
     private Map<String, Habitat> _habitats;
-    private String[] habitatsKey;
 
-    public Groundskeeper(String key, String name, String[] habitats) {
+
+    public Groundskeeper(String key, String name, Map<String, Habitat> habitats) {
         super(key, name);
-        habitatsKey = habitats;
+        _habitats = habitats;
     }
 
     @Override
@@ -26,11 +26,20 @@ public class Groundskeeper extends Employee implements Serializable{
 
     @Override
     public String toString() {
-        if (habitatsKey == null) {
-            return "TRT | " + super.getKey() + " | " + super.getName();
-        } else {
-            return "TRT | "  + super.getKey() + " | " + super.getName() + " | " + Arrays.toString(habitatsKey);
+        String trtMsg = "TRT|" + super.getKey() + "|" + super.getName();
+        boolean first = true;
+        if (_habitats != null) {
+            trtMsg += "|";
         }
+        for (Habitat h : _habitats.values()) {
+            if (!first) {
+                trtMsg += ",";
+            }
+            trtMsg += h.getKey();
+            first = false;
+        }
+
+        return trtMsg;
     }
 
 }

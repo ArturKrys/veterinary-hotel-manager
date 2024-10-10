@@ -9,6 +9,16 @@ import hva.exceptions.BadEntryException;
 import hva.exceptions.IllegalEntryException;
 import hva.exceptions.ImportFileException;
 
+import hva.animal.Animal;
+import hva.animal.Specie;
+import hva.employee.Employee;
+import hva.employee.Groundskeeper;
+import hva.employee.Veterinarian;
+import hva.habitat.Habitat;
+import hva.habitat.Tree;
+import hva.vaccine.Vaccine;
+
+
 import hva.util.NaturalTextComparator;
 
 import java.io.*;
@@ -37,6 +47,7 @@ public class Hotel implements Serializable {
     private Map<String, Habitat> _habitats = new HashMap<>();
     private Map<String, Employee> _employees = new HashMap<>();
     private Map<String, Vaccine> _vaccines = new HashMap<>();
+    private Map<String, Tree> _trees = new HashMap<>();
 
 
     // Método para obter todos os habitats
@@ -234,8 +245,13 @@ public class Hotel implements Serializable {
 
         //não sei se é necessário verificar aqui se as arvores existem ou nao
 
-          Habitat habitat = new Habitat(habitatKey, habitatName, area, trees);
-          _habitats.put(habitatKey, habitat);
+        Map<String, Tree> treesPlanted = new TreeMap<>();
+        for (String treeKey : trees) {
+          Tree tree = _trees.get(treeKey);
+          treesPlanted.put(treeKey, tree);
+        }
+        Habitat habitat = new Habitat(habitatKey, habitatName, area, treesPlanted);
+        _habitats.put(habitatKey, habitat);
     }
 
 
@@ -260,38 +276,58 @@ public class Hotel implements Serializable {
 
     public void registerGroundskeeper(String employeeKey,
                                       String employeeName,
-                                      String[] responsabilities)
+                                      String[] habitatKeys)
         throws DuplicateEmployeeKeyException {
       if(_employees.containsKey(employeeKey)){
         throw new DuplicateEmployeeKeyException(employeeKey);
       }
-      Groundskeeper groundskeeper = new Groundskeeper(employeeKey, employeeName, responsabilities);
+
+      Map<String, Habitat> resHabitats = new TreeMap<>();
+      for (String habitatKey : habitatKeys) {
+        Habitat habitat = _habitats.get(habitatKey);
+        resHabitats.put(habitatKey, habitat);
+      }
+      Groundskeeper groundskeeper = new Groundskeeper(employeeKey, employeeName, resHabitats);
       _employees.put(employeeKey, groundskeeper);
     }
 
 
     public void registerVeterinarian(String employeeKey,
                                     String employeeName,
-                                    String[] responsabilities)
+                                    String[] speciesKeys)
         throws DuplicateEmployeeKeyException {
       if(_employees.containsKey(employeeKey)){
         throw new DuplicateEmployeeKeyException(employeeKey);
       }
-
-      Veterinarian veterinarian = new Veterinarian(employeeKey, employeeName, responsabilities);
+      Map<String, Specie> resSpecies = new TreeMap<>();
+      for(String specieKey : speciesKeys){
+        Specie specie = _species.get(specieKey);
+        resSpecies.put(specieKey, specie);
+      }
+      Veterinarian veterinarian = new Veterinarian(employeeKey, employeeName, resSpecies);
       _employees.put(employeeKey, veterinarian);
     }
 
 
     public void registerVaccine(String vaccineKey,
                                 String vaccineName,
-                                String[] species)
+                                String[] speciesKeys)
         throws DuplicateVaccineKeyException {
       if(_vaccines.containsKey(vaccineKey)){
         throw new DuplicateVaccineKeyException(vaccineKey);
       }
+      
+    for (String specie : speciesKeys) {
+      if (!_species.containsKey(specie)) {/* lançar erro */}
+    }
 
-    Vaccine vaccine = new Vaccine(vaccineKey, vaccineName, 0, species);
+    Map<String, Specie> speciesVaccinated = new TreeMap<>();
+    for (String specieKey : speciesKeys) {
+      Specie specie = _species.get(specieKey);
+      speciesVaccinated.put(specieKey, specie);
+
+    }
+    Vaccine vaccine = new Vaccine(vaccineKey, vaccineName, 0, speciesVaccinated);
     _vaccines.put(vaccineKey, vaccine);
     }
           /**

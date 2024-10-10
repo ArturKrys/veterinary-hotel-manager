@@ -1,8 +1,8 @@
 package hva.employee;
 
-import hva.Animal;
-import hva.Specie;
-import hva.Employee;
+import hva.animal.Animal;
+import hva.animal.Specie;
+import hva.employee.Employee;
 
 import java.util.Arrays;
 import java.util.Map;
@@ -12,11 +12,11 @@ import java.io.*;
 
 public class Veterinarian extends Employee implements Serializable {
     private Map<String, Specie> _species;
-    private String[] speciesKey;
 
-    public Veterinarian(String key, String name, String[] species) {
+    public Veterinarian(String key, String name, Map<String, Specie
+    > species) {
         super(key, name);
-        speciesKey = species;
+        _species = species;
     }
 
     @Override
@@ -26,10 +26,20 @@ public class Veterinarian extends Employee implements Serializable {
 
     @Override
     public String toString() {
-        if (speciesKey == null) {
-            return "VET | " + super.getKey() + " | " + super.getName() + "\n";
-        } else {
-            return "VET | "  + super.getKey() + " | " + super.getName() + " | " + Arrays.toString(speciesKey) + "\n";
+        String vetMsg = "VET|" + super.getKey() + "|" + super.getName();
+        boolean first = true;
+        if (_species != null) {
+            vetMsg += "|";
         }
+        for (Specie s : _species.values()) {
+            if (!first) {
+                vetMsg += ",";
+   
+            }
+            vetMsg += s.getKey();
+            first = false;
+        }
+
+        return vetMsg;
     }
 }

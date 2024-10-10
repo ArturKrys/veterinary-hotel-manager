@@ -1,6 +1,6 @@
 package hva.habitat;
 
-import hva.Habitat;
+import hva.habitat.Habitat;
 
 import java.io.*;
 

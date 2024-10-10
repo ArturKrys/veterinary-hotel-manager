@@ -1,6 +1,6 @@
 package hva.habitat;
 
-import hva.Tree;
+import hva.habitat.Tree;
 
 import java.util.Map;
 import java.util.HashMap;
@@ -16,12 +16,13 @@ public class Habitat implements Serializable{
     //private Map<String, Species> _speciesInlfuenced;
     //private Map<String, Animal> _animals;
 
-    public Habitat(String key, String name, int area, String[] treesIds) {
+    public Habitat(String key, String name, int area, Map<String, Tree> trees) {
         _key = key;
         _name = name;
         _area = area;
-        _trees = new HashMap<>();
-        _treesCount = treesIds.length;
+        _trees = trees;
+        _treesCount = trees.size();
+
     }
 
     /*----------- getters -----------*/
