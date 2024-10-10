@@ -1,13 +1,16 @@
-package hva;
+package hva.employee;
 
 import hva.Habitat;
 import hva.Employee;
 
+import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.HashMap;
 
-public class Groundskeeper extends Employee {
+import java.io.*;
+
+public class Groundskeeper extends Employee implements Serializable{
     private Map<String, Habitat> _habitats;
     private String[] habitatsKey;
 

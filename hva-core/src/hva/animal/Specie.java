@@ -1,4 +1,4 @@
-package hva;
+package hva.animal;
 
 import hva.Animal;
 import hva.Veterinarian;
@@ -6,7 +6,9 @@ import hva.Veterinarian;
 import java.util.Map;
 import java.util.HashMap;
 
-public class Specie {
+import java.io.*;
+
+public class Specie implements Serializable{
   private String _key;
   private String _name;
   private Map<String, Animal> _animals;

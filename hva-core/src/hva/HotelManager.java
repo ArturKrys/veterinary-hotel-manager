@@ -16,29 +16,48 @@ public class HotelManager {
     /** This is the current hotel. */
     private Hotel _hotel = new Hotel();
 
-    // FIXME maybe add more fields if needed
-
     /**
-     * Saves the serialized application's state into the file associated to the current network.
-     *
-     * @throws FileNotFoundException if for some reason the file cannot be created or opened.
-     * @throws MissingFileAssociationException if the current network does not have a file.
-     * @throws IOException if there is some error while serializing the state of the network to disk.
-     */
-    public void save() throws FileNotFoundException, MissingFileAssociationException, IOException {
-        // FIXME implement serialization method
-    }
+   * Saves the current application state to the current file (either that was
+   * previously saved to, or loaded from) as binary data. Nothing is written to
+   * disk if the application state has not changed since the last save.
+   *
+   * @throws IOException                     if any kind of I/O error occurs
+   * @throws FileNotFoundException           if the parent folders of the file
+   *                                         to be saved do not exist or the
+   *                                         file path is invalid
+   * @throws MissingFileAssociationException if the file to save to is unknown
+   */
+  public void save() throws IOException, FileNotFoundException, MissingFileAssociationException {
+    if (_filename == null || _filename.isBlank())
+      throw new MissingFileAssociationException();
 
-    /**
-     * Saves the serialized application's state into the file associated to the current network.
-     *
-     * @throws FileNotFoundException if for some reason the file cannot be created or opened.
-     * @throws MissingFileAssociationException if the current network does not have a file.
-     * @throws IOException if there is some error while serializing the state of the network to disk.
-     */
-    public void saveAs(String filename) throws FileNotFoundException, MissingFileAssociationException, IOException {
-        // FIXME implement serialization method
+    if (_hotel.isDirty()) {
+      try (ObjectOutputStream out = new ObjectOutputStream(
+                                    new BufferedOutputStream(
+                                    new FileOutputStream(_filename)))) {
+        out.writeObject(_hotel);
+      }
+      _hotel.clean();
     }
+  }
+
+  /**
+  * Saves the current application state to the specified file as binary data.
+  * Nothing is written if the application state has not changed since the last
+  * save.
+  *
+  * @param fileName the name or path of the file to save to
+  * @throws IOException                     if any kind of I/O error occurs
+  * @throws FileNotFoundException           if the parent folders of the file
+  *                                         to be saved do not exist or the
+  *                                         file path is invalid
+  * @throws MissingFileAssociationException if the file to save to is unknown
+  */
+  public void saveAs(String fileName) throws MissingFileAssociationException,
+    FileNotFoundException, IOException {
+    _filename = fileName;
+    save();
+  }
 
   /**
    * Loads the application state from the specified file, containing binary data

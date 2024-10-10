@@ -3,7 +3,9 @@ package hva;
 import hva.Specie;
 import hva.Habitat;
 
-public class Animal {
+import java.io.*;
+
+public class Animal implements Serializable{
     private String _key;
     private String _name;
     private Specie _specie;

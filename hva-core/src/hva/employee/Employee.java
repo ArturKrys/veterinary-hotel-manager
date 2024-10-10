@@ -1,6 +1,8 @@
-package hva;
+package hva.employee;
 
-public abstract class Employee{
+import java.io.*;
+
+public abstract class Employee implements Serializable{
     private String _key;
     private String _name;
     // private SatisfactionCalculator _satisfactionCalculation;
@@ -9,7 +11,7 @@ public abstract class Employee{
         _key = key;
         _name = name;
     }
-    
+
 
     /*----------- getters -----------*/
     public String getKey() {
@@ -28,4 +30,3 @@ public abstract class Employee{
 
 
 }
-

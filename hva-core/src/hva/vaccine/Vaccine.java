@@ -1,16 +1,16 @@
-package hva;
+package hva.vaccine;
 
 import java.util.Arrays;
+import java.util.Map;
 
-
-public class Vaccine{
+import java.io.*;
+public class Vaccine implements Serializable{
     private String _key;
     private String _name;
     private int _timesused;
-    private String[] _speciesKeys;
     private Map<String, Specie> _species;
 
-    public Vaccine(String key, String name, int timesused, String[] species) {
+    public Vaccine(String key, String name, int timesused, Species species) {
         _key = key;
         _name = name;
         _timesused = timesused;

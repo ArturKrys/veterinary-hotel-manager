@@ -9,8 +9,11 @@ import hva.exceptions.BadEntryException;
 import hva.exceptions.IllegalEntryException;
 import hva.exceptions.ImportFileException;
 
+import hva.util.NaturalTextComparator;
+
 import java.io.*;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.HashMap;
 import java.util.Collection;
 
@@ -23,8 +26,14 @@ public class Hotel implements Serializable {
     @Serial
     private static final long serialVersionUID = 202407081733L;
 
-    private Map<String, Animal> _animals = new HashMap<>();
-    private Map<String, Specie> _species = new HashMap<>();
+    /**
+   * Whether the hotel is in a dirty state, that is, if it was modified
+   * since the last time it was saved (or created).
+   */
+  private boolean _dirty = false;
+
+    private Map<String, Animal> _animals = new TreeMap<>(new NaturalTextComparator());
+    private Map<String, Specie> _species = new TreeMap<>(new NaturalTextComparator());
     private Map<String, Habitat> _habitats = new HashMap<>();
     private Map<String, Employee> _employees = new HashMap<>();
     private Map<String, Vaccine> _vaccines = new HashMap<>();
@@ -35,7 +44,7 @@ public class Hotel implements Serializable {
         return _habitats.values(); // Retorna todos os habitats como uma coleção
     }
 
-    // Método para obter todos os animais 
+    // Método para obter todos os animais
     public Collection<Animal> getAnimals() {
         return _animals.values(); // Retorna todos os habitats como uma coleção
     }
@@ -100,7 +109,7 @@ public class Hotel implements Serializable {
      *
      * @param fields The fields of the entry to import, split by the separator.
      *               Expected format: SPECIE | key | name
-     * @throws DuplicateSpecieKeyException if there is already a specie registered 
+     * @throws DuplicateSpecieKeyException if there is already a specie registered
      *                                     with the same key.
      * @throws IllegalEntryException if the entry does not have the correct fields for its type.
      */
@@ -129,8 +138,8 @@ public class Hotel implements Serializable {
      * Parse and import an entry (line) from a plain text file.
      *
      * @param fields The fields of the entry to import, split by the separator.
-     *               Expected format: HABITAT | key | name | area | treesNum 
-     * @throws DuplicateHabitatKeyException if there is already an habitat registered 
+     *               Expected format: HABITAT | key | name | area | treesNum
+     * @throws DuplicateHabitatKeyException if there is already an habitat registered
      *                                      with the same key.
      * @throws IllegalEntryException if the entry does not have the correct fields for its type.
      */
@@ -170,9 +179,9 @@ public class Hotel implements Serializable {
      * @throws IllegalEntryException if the entry does not have the correct fields for its type.
      */
     public void importEmployee(String[] fields) throws IllegalEntryException {
-    
+
       try {
-        //Caso em que estamos perante um Groundskeeper 
+        //Caso em que estamos perante um Groundskeeper
         if (fields[0].equals("TRATADOR")) {
           registerGroundskeeper(fields[1], fields[2], fields[3].split(","));
         //Aqui estamos a assumir que o tipo vem sempre num dos dois formatos certos
@@ -251,12 +260,11 @@ public class Hotel implements Serializable {
 
     public void registerGroundskeeper(String employeeKey,
                                       String employeeName,
-                                      String[] responsabilities) 
+                                      String[] responsabilities)
         throws DuplicateEmployeeKeyException {
       if(_employees.containsKey(employeeKey)){
         throw new DuplicateEmployeeKeyException(employeeKey);
       }
-
       Groundskeeper groundskeeper = new Groundskeeper(employeeKey, employeeName, responsabilities);
       _employees.put(employeeKey, groundskeeper);
     }
@@ -275,7 +283,6 @@ public class Hotel implements Serializable {
     }
 
 
-
     public void registerVaccine(String vaccineKey,
                                 String vaccineName,
                                 String[] species)
@@ -284,9 +291,23 @@ public class Hotel implements Serializable {
         throw new DuplicateVaccineKeyException(vaccineKey);
       }
 
-      Vaccine vaccine = new Vaccine(vaccineKey, vaccineName, 0, species);
-      _vaccines.put(vaccineKey, vaccine);
-      }
+    Vaccine vaccine = new Vaccine(vaccineKey, vaccineName, 0, species);
+    _vaccines.put(vaccineKey, vaccine);
+    }
+          /**
+   * Get whether the warehouse has been modified since it was last cleaned. The
+   * warehouse is cleaned when it is saved to disk.
+   *
+   * @return the value of the dirty flag
+   */
+  public boolean isDirty() {
+    return _dirty;
   }
 
-
+  /**
+   * Turn the dirty flag off to indicate the warehouse state has been saved.
+   */
+  public void clean() {
+    _dirty = false;
+  }
+}

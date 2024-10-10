@@ -1,5 +1,4 @@
-package hva;
-
+package hva.employee;
 
 import hva.Animal;
 import hva.Specie;
@@ -9,7 +8,9 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.HashMap;
 
-public class Veterinarian extends Employee {
+import java.io.*;
+
+public class Veterinarian extends Employee implements Serializable {
     private Map<String, Specie> _species;
     private String[] speciesKey;
 
@@ -22,7 +23,7 @@ public class Veterinarian extends Employee {
     public int calculateWork() {
         return 0;
     }
-    
+
     @Override
     public String toString() {
         if (speciesKey == null) {

@@ -1,10 +1,10 @@
-package hva;
+package hva.habitat;
 
 import hva.Habitat;
 
+import java.io.*;
 
-
-public class Tree {
+public class Tree implements Serializable {
     private String _key;
     private String _name;
     private int _age;

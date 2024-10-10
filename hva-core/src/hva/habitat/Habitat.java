@@ -1,11 +1,13 @@
-package hva;
+package hva.habitat;
 
 import hva.Tree;
 
 import java.util.Map;
 import java.util.HashMap;
 
-public class Habitat {
+import java.io.*;
+
+public class Habitat implements Serializable{
     private String _key;
     private String _name;
     private int _area;
