@@ -7,6 +7,9 @@
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="library" name="po-uilib" level="project" />
+    <orderEntry type="library" name="hva-core" level="project" />
     <orderEntry type="module" module-name="hva-core" />
+    <orderEntry type="module" module-name="po-uilib" />
   </component>
 </module>

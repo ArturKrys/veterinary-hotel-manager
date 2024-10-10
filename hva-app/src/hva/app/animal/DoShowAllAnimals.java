@@ -2,8 +2,11 @@ package hva.app.animal;
 
 import hva.Hotel;
 import pt.tecnico.uilib.menus.Command;
-//FIXME import other classes if needed
 
+
+/**
+ * Show all Animals
+ */
 class DoShowAllAnimals extends Command<Hotel> {
 
     DoShowAllAnimals(Hotel receiver) {
@@ -12,7 +15,7 @@ class DoShowAllAnimals extends Command<Hotel> {
 
     @Override
     protected final void execute() {
-        //FIXME implement command
+        _display.popup(_receiver.getAnimals());
     }
 
 }

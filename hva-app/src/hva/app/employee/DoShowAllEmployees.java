@@ -13,7 +13,7 @@ class DoShowAllEmployees extends Command<Hotel> {
 
     @Override
     protected void execute() throws CommandException {
-        //FIXME implement command
+        _display.popup(_receiver.getEmployees());
     }
 
 }

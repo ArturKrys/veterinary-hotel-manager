@@ -7,7 +7,8 @@ public class Vaccine{
     private String _key;
     private String _name;
     private int _timesused;
-    private String[] _species;
+    private String[] _speciesKeys;
+    private Map<String, Specie> _species;
 
     public Vaccine(String key, String name, int timesused, String[] species) {
         _key = key;

@@ -28,6 +28,7 @@ public class Specie {
         return _name;
     }
 
+
     public Map<String, Animal> getAnimals() {
       return _animals;
     }
