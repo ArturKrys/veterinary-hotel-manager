@@ -44,7 +44,8 @@ public class Habitat {
         _trees.put(tree.getKey(), tree);
     }
 
-
-
-
+    @Override
+    public String toString() {
+        return "HABITAT | " + _key + " | " + _name + " | " + _area + " | " + _treesCount + "\n";
+    }
 }

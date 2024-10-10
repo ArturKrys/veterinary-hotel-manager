@@ -3,8 +3,10 @@ package hva.app.habitat;
 import hva.Hotel;
 import pt.tecnico.uilib.menus.Command;
 import pt.tecnico.uilib.menus.CommandException;
-//FIXME import other classes if needed
 
+/**
+ * Show all habitats.
+ */
 class DoShowAllHabitats extends Command<Hotel> {
 
     DoShowAllHabitats(Hotel receiver) {

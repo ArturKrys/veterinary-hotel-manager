@@ -4,6 +4,7 @@ import hva.exceptions.DuplicateAnimalKeyException;
 import hva.exceptions.DuplicateSpecieKeyException;
 import hva.exceptions.DuplicateHabitatKeyException;
 import hva.exceptions.DuplicateEmployeeKeyException;
+import hva.exceptions.DuplicateVaccineKeyException;
 import hva.exceptions.BadEntryException;
 import hva.exceptions.IllegalEntryException;
 import hva.exceptions.ImportFileException;
@@ -24,10 +25,19 @@ public class Hotel implements Serializable {
     private Map<String, Specie> _species = new HashMap<>();
     private Map<String, Habitat> _habitats = new HashMap<>();
     private Map<String, Employee> _employees = new HashMap<>();
+    private Map<String, Vaccine> _vaccines = new HashMap<>();
 
     //FIXME define attributes
     //FIXME define constructor(s)
     //FIXME define methods
+
+
+    public void habitats() {
+        // Itera sobre o mapa de habitats e imprime o toString de cada habitat
+        for (Map.Entry<String, Habitat> entry : _habitats.entrySet()) {
+            System.out.println(entry.getValue().toString());
+        }
+    }
 
   /**
    * Import data (partners, batches, products) from a plain text file.
@@ -113,25 +123,25 @@ public class Hotel implements Serializable {
   }
 
   public void importEmployee(String[] fields) throws IllegalEntryException {
-    /* Note: this should never happen since we assume the data of the files are correct */
-    /*
+  
     try {
-
-    } catch () {
+      if (fields[0].equals("TRATADOR")) {
+        registerGroundskeeper(fields[1], fields[2], fields[3].split(","));
+      } else {
+        registerVeterinarian(fields[1], fields[2], fields[3].split(","));
+      }
+    } catch (DuplicateEmployeeKeyException e) {
       throw new IllegalEntryException(fields);
     }
-    */
   }
 
   public void importVaccine(String[] fields) throws IllegalEntryException {
     /* Note: this should never happen since we assume the data of the files are correct */
-    /*
     try {
-
-    } catch () {
+      registerVaccine(fields[1], fields[2], fields[3].split(","));
+    } catch (DuplicateVaccineKeyException e) {
       throw new IllegalEntryException(fields);
     }
-    */
   }
 
 
@@ -187,31 +197,40 @@ public class Hotel implements Serializable {
                                     String employeeName,
                                     String[] responsabilities) 
       throws DuplicateEmployeeKeyException {
-      if(_employees.containsKey(employeeKey)){
-        throw new DuplicateEmployeeKeyException(employeeKey);
-      }
-
-      Groundskeeper groundskeeper = new Groundskeeper(employeeKey, employeeName, responsabilities);
-      _employees.put(employeeKey, groundskeeper);
+    if(_employees.containsKey(employeeKey)){
+      throw new DuplicateEmployeeKeyException(employeeKey);
     }
+
+    Groundskeeper groundskeeper = new Groundskeeper(employeeKey, employeeName, responsabilities);
+    _employees.put(employeeKey, groundskeeper);
+  }
 
 
   public void registerVeterinarian(String employeeKey,
                                    String employeeName,
                                    String[] responsabilities)
       throws DuplicateEmployeeKeyException {
-      if(_employees.containsKey(employeeKey)){
-        throw new DuplicateEmployeeKeyException(employeeKey);
-      }
-
-      Veterinarian veterinarian = new Veterinarian(employeeKey, employeeName, responsabilities);
-      _employees.put(employeeKey, veterinarian);
+    if(_employees.containsKey(employeeKey)){
+      throw new DuplicateEmployeeKeyException(employeeKey);
     }
 
+    Veterinarian veterinarian = new Veterinarian(employeeKey, employeeName, responsabilities);
+    _employees.put(employeeKey, veterinarian);
+  }
 
 
-    public void registerVaccine(){}
 
+  public void registerVaccine(String vaccineKey,
+                              String vaccineName,
+                              String[] species)
+      throws DuplicateVaccineKeyException {
+    if(_vaccines.containsKey(vaccineKey)){
+      throw new DuplicateVaccineKeyException(vaccineKey);
+    }
+
+    Vaccine vaccine = new Vaccine(vaccineKey, vaccineName, 0, species);
+    _vaccines.put(vaccineKey, vaccine);
+    }
   }
 
 
