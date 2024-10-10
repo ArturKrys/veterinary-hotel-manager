@@ -4,20 +4,19 @@ import hva.habitat.Habitat;
 
 import java.io.*;
 
-public class Tree implements Serializable {
+public abstract class Tree implements Serializable {
     private String _key;
     private String _name;
     private int _age;
     private int _cleaningDificulty;
-    private int _seasonCounter;
+    private byte _seasonCounter = 0;
     private Habitat _habitat;
 
-    public Tree(String key, String name, int age, int _cleaningDificulty, int _seasonCounter) {
+    public Tree(String key, String name, int age, int cleaningDificulty) {
         _key = key;
         _name = name;
         _age = age;
-        _cleaningDificulty = _cleaningDificulty;
-        _seasonCounter = _seasonCounter;
+        _cleaningDificulty = cleaningDificulty;
     }
 
     /*----------- getters -----------*/

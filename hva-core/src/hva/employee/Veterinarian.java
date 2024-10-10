@@ -10,13 +10,12 @@ import java.util.HashMap;
 
 import java.io.*;
 
-public class Veterinarian extends Employee implements Serializable {
-    private Map<String, Specie> _species;
+public class Veterinarian extends Employee {
+    private Map<String, Specie> _assignedSpecies;
 
-    public Veterinarian(String key, String name, Map<String, Specie
-    > species) {
+    public Veterinarian(String key, String name, Map<String, Specie> assignedSpecies) {
         super(key, name);
-        _species = species;
+        _assignedSpecies = assignedSpecies;
     }
 
     @Override
@@ -28,13 +27,13 @@ public class Veterinarian extends Employee implements Serializable {
     public String toString() {
         String vetMsg = "VET|" + super.getKey() + "|" + super.getName();
         boolean first = true;
-        if (_species != null) {
+
+        if (_assignedSpecies != null) {
             vetMsg += "|";
         }
-        for (Specie s : _species.values()) {
+        for (Specie s : _assignedSpecies.values()) {
             if (!first) {
                 vetMsg += ",";
-   
             }
             vetMsg += s.getKey();
             first = false;

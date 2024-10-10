@@ -3,6 +3,7 @@ package hva;
 import hva.exceptions.DuplicateAnimalKeyException;
 import hva.exceptions.DuplicateSpecieKeyException;
 import hva.exceptions.DuplicateHabitatKeyException;
+import hva.exceptions.DuplicateTreeKeyException;
 import hva.exceptions.DuplicateEmployeeKeyException;
 import hva.exceptions.DuplicateVaccineKeyException;
 import hva.exceptions.BadEntryException;
@@ -16,9 +17,10 @@ import hva.employee.Groundskeeper;
 import hva.employee.Veterinarian;
 import hva.habitat.Habitat;
 import hva.habitat.Tree;
+import hva.habitat.EvergreenTree;
+import hva.habitat.DeciduousTree;
 import hva.vaccine.Vaccine;
-
-
+import hva.util.Utility;
 import hva.util.NaturalTextComparator;
 
 import java.io.*;
@@ -36,7 +38,7 @@ public class Hotel implements Serializable {
     @Serial
     private static final long serialVersionUID = 202407081733L;
 
-    /**
+  /**
    * Whether the hotel is in a dirty state, that is, if it was modified
    * since the last time it was saved (or created).
    */
@@ -44,31 +46,30 @@ public class Hotel implements Serializable {
 
     private Map<String, Animal> _animals = new TreeMap<>(new NaturalTextComparator());
     private Map<String, Specie> _species = new TreeMap<>(new NaturalTextComparator());
-    private Map<String, Habitat> _habitats = new HashMap<>();
-    private Map<String, Employee> _employees = new HashMap<>();
-    private Map<String, Vaccine> _vaccines = new HashMap<>();
-    private Map<String, Tree> _trees = new HashMap<>();
+    private Map<String, Habitat> _habitats = new TreeMap<>(new NaturalTextComparator());
+    private Map<String, Employee> _employees = new TreeMap<>(new NaturalTextComparator());
+    private Map<String, Vaccine> _vaccines = new TreeMap<>(new NaturalTextComparator());
+    private Map<String, Tree> _trees = new TreeMap<>(new NaturalTextComparator());
 
-
-    // Método para obter todos os habitats
     public Collection<Habitat> getHabitats() {
-        return _habitats.values(); // Retorna todos os habitats como uma coleção
+        return _habitats.values();
     }
 
-    // Método para obter todos os animais
     public Collection<Animal> getAnimals() {
-        return _animals.values(); // Retorna todos os habitats como uma coleção
+        return _animals.values();
     }
 
-    //Método para obter todos os empregados
     public Collection<Employee> getEmployees() {
-        return _employees.values(); // Retorna todos os habitats como uma coleção
+        return _employees.values();
     }
 
-    // Método para obter todos os habitats
     public Collection<Vaccine> getVaccines() {
-        return _vaccines.values(); // Retorna todos as vacinas como uma coleção
+        return _vaccines.values();
     }
+
+    public Collection<Tree> getTrees() {
+      return _trees.values();
+  }
 
     /**
      * Import data (partners, batches, products) from a plain text file.
@@ -116,6 +117,26 @@ public class Hotel implements Serializable {
     }
 
     /**
+     * Parse and import a partner entry from a plain text file.
+    * <p>
+    * A correct specie entry has the following format:
+    * {@code ESPÉCIE|id|name|address}
+    *
+    * @param fields The fields of the partner to import, that were split by the
+    *               separator
+    * @throws IllegalEntryException if the entry does not have the correct fields
+    *                               for its type (now only tests if the id is repeated)
+    */
+    public void importSpecie(String[] fields) throws IllegalEntryException {
+    /* Note: error should never happen since we assume the data of the files are correct */
+    try {
+        registerSpecie(fields[1], fields[2]);
+      } catch (DuplicateSpecieKeyException e) {
+        throw new IllegalEntryException(fields);
+      }
+    }
+
+    /**
      * Parse and import an entry (line) from a plain text file.
      *
      * @param fields The fields of the entry to import, split by the separator.
@@ -124,26 +145,23 @@ public class Hotel implements Serializable {
      *                                     with the same key.
      * @throws IllegalEntryException if the entry does not have the correct fields for its type.
      */
-      public void importSpecie(String[] fields) throws IllegalEntryException {
-        /* Note: this should never happen since we assume the data of the files are correct */
-        try {
-          registerSpecie(fields[1], fields[2]);
-        } catch (DuplicateSpecieKeyException e) {
-          throw new IllegalEntryException(fields);
+    public void importTree(String[] fields) throws IllegalEntryException {
+    /* Note: error should never happen since we assume the data of the files are correct */
+      try {
+        switch (fields[5]) {
+          case "PERENE" -> registerEvergreenTree(fields[1],
+                                                 fields[2],
+                                                 Integer.parseInt(fields[3]),
+                                                 Integer.parseInt(fields[4]));
+          case "CADUCA" -> registerDecidousTree(fields[1],
+                                                fields[2],
+                                                Integer.parseInt(fields[3]),
+                                                Integer.parseInt(fields[4]));
         }
+      } catch (DuplicateTreeKeyException e) {
+        throw new IllegalEntryException(fields);
       }
-
-
-      public void importTree(String[] fields) throws IllegalEntryException {
-        /* Note: this should never happen since we assume the data of the files are correct */
-        /*
-        try {
-
-        } catch () {
-          throw new IllegalEntryException(fields);
-        }
-        */
-      }
+    }
 
     /**
      * Parse and import an entry (line) from a plain text file.
@@ -155,14 +173,17 @@ public class Hotel implements Serializable {
      * @throws IllegalEntryException if the entry does not have the correct fields for its type.
      */
     public void importHabitat(String[] fields) throws IllegalEntryException {
-      /* Note: this should never happen since we assume the data of the files are correct */
+      /* Note: error should never happen since we assume the data of the files are correct */
       try {
-        registerHabitat(fields[1], fields[2], Integer.parseInt(fields[3]), fields[4].split(","));
+        String habitatKey = fields[1];
+        String habitatName = fields[2];
+        int area = Integer.parseInt(fields[3]);
+        String[] treesKeys = (fields.length == 5) ? fields[4].split(",") : null;
+        registerHabitat(habitatKey, habitatName, area, treesKeys);
       } catch (DuplicateHabitatKeyException e) {
         throw new IllegalEntryException(fields);
       }
     }
-
 
     /**
      * Parse and import an entry (line) from a plain text file.
@@ -173,7 +194,7 @@ public class Hotel implements Serializable {
      * @throws IllegalEntryException if the entry does not have the correct fields for its type.
      */
     public void importAnimal(String[] fields) throws IllegalEntryException {
-      /* Note: this should never happen since we assume the data of the files are correct */
+      /* Note: error should never happen since we assume the data of the files are correct */
       try {
         registerAnimal(fields[1], fields[2], fields[3] ,fields[4]);
       } catch (DuplicateAnimalKeyException e) {
@@ -190,21 +211,22 @@ public class Hotel implements Serializable {
      * @throws IllegalEntryException if the entry does not have the correct fields for its type.
      */
     public void importEmployee(String[] fields) throws IllegalEntryException {
-
+      /* Note: error should never happen since we assume the data of the files are correct */
       try {
-        //Caso em que estamos perante um Groundskeeper
-        if (fields[0].equals("TRATADOR")) {
-          registerGroundskeeper(fields[1], fields[2], fields[3].split(","));
-        //Aqui estamos a assumir que o tipo vem sempre num dos dois formatos certos
-        } else {
-          registerVeterinarian(fields[1], fields[2], fields[3].split(","));
+        String employeeType = fields[0];
+        String employeeKey = fields[1];
+        String emplyeeName = fields[2];
+        String[] responsabilityKeys = (fields.length == 4) ? fields[3].split(",") : null;
+        switch (employeeType) {
+          case "TRATADOR" -> registerGroundskeeper(employeeKey, emplyeeName, responsabilityKeys);
+          case "VETERINÁRIO" -> registerVeterinarian(employeeKey, emplyeeName, responsabilityKeys);
         }
       } catch (DuplicateEmployeeKeyException e) {
         throw new IllegalEntryException(fields);
       }
     }
 
-      /**
+    /**
      * Parse and import an entry (line) from a plain text file.
      *
      * @param fields The fields of the entry to import, split by the separator.
@@ -212,16 +234,20 @@ public class Hotel implements Serializable {
      * @throws IllegalEntryException if the entry does not have the correct fields for its type.
      */
     public void importVaccine(String[] fields) throws IllegalEntryException {
-      /* Note: this should never happen since we assume the data of the files are correct */
+      /* Note: error should never happen since we assume the data of the files are correct */
       try {
+        String vaccinekey = fields[1];
+        String vaccineName = fields[2];
+        String[] speciesVaccinated = (fields.length == 4) ? fields[3].split(",") : null;
         registerVaccine(fields[1], fields[2], fields[3].split(","));
       } catch (DuplicateVaccineKeyException e) {
         throw new IllegalEntryException(fields);
       }
     }
 
-
-    public void registerSpecie(String specieKey, String specieName) throws DuplicateSpecieKeyException{
+    public void registerSpecie(String specieKey,
+                               String specieName)
+        throws DuplicateSpecieKeyException{
       if( _species.containsKey(specieKey)){
         throw new DuplicateSpecieKeyException(specieKey);
       }
@@ -231,29 +257,47 @@ public class Hotel implements Serializable {
     }
 
 
-    public void registerArvore() {}
+    public void registerEvergreenTree(String treeKey,
+                                      String treeName,
+                                      int age,
+                                      int cleaningDificulty)
+        throws DuplicateTreeKeyException {
+      if(_trees.containsKey(treeKey)){
+        throw new DuplicateTreeKeyException(treeKey);
+      }
+
+      Tree tree = new EvergreenTree(treeKey, treeName, age, cleaningDificulty);
+      _trees.put(treeKey, tree);
+    }
+
+    public void registerDecidousTree(String treeKey,
+                                     String treeName,
+                                     int age,
+                                     int cleaningDificulty)
+        throws DuplicateTreeKeyException {
+      if(_trees.containsKey(treeKey)){
+        throw new DuplicateTreeKeyException(treeKey);
+      }
+
+      Tree tree = new DeciduousTree(treeKey, treeName, age, cleaningDificulty);
+      _trees.put(treeKey, tree);
+    }
 
 
     public void registerHabitat(String habitatKey,
                                 String habitatName,
                                 int area,
-                                String[] trees)
+                                String[] treesKeys)
         throws DuplicateHabitatKeyException {
-          if( _habitats.containsKey(habitatKey)){
-            throw new DuplicateHabitatKeyException(habitatKey);
-          }
+      if( _habitats.containsKey(habitatKey)){
+        throw new DuplicateHabitatKeyException(habitatKey);
+      }
 
-        //não sei se é necessário verificar aqui se as arvores existem ou nao
+      Map<String, Tree> treesPlanted = Utility.filterTreeMap(_trees, treesKeys);
 
-        Map<String, Tree> treesPlanted = new TreeMap<>();
-        for (String treeKey : trees) {
-          Tree tree = _trees.get(treeKey);
-          treesPlanted.put(treeKey, tree);
-        }
-        Habitat habitat = new Habitat(habitatKey, habitatName, area, treesPlanted);
-        _habitats.put(habitatKey, habitat);
+      Habitat habitat = new Habitat(habitatKey, habitatName, area, treesPlanted);
+      _habitats.put(habitatKey, habitat);
     }
-
 
     public void registerAnimal(String animalKey,
                               String animalName,
@@ -282,32 +326,25 @@ public class Hotel implements Serializable {
         throw new DuplicateEmployeeKeyException(employeeKey);
       }
 
-      Map<String, Habitat> resHabitats = new TreeMap<>();
-      for (String habitatKey : habitatKeys) {
-        Habitat habitat = _habitats.get(habitatKey);
-        resHabitats.put(habitatKey, habitat);
-      }
-      Groundskeeper groundskeeper = new Groundskeeper(employeeKey, employeeName, resHabitats);
+      Map<String, Habitat> assignedHabitats = Utility.filterTreeMap(_habitats, habitatKeys);
+
+      Groundskeeper groundskeeper = new Groundskeeper(employeeKey, employeeName, assignedHabitats);
       _employees.put(employeeKey, groundskeeper);
     }
 
-
     public void registerVeterinarian(String employeeKey,
-                                    String employeeName,
-                                    String[] speciesKeys)
+                                     String employeeName,
+                                     String[] speciesKeys)
         throws DuplicateEmployeeKeyException {
       if(_employees.containsKey(employeeKey)){
         throw new DuplicateEmployeeKeyException(employeeKey);
       }
-      Map<String, Specie> resSpecies = new TreeMap<>();
-      for(String specieKey : speciesKeys){
-        Specie specie = _species.get(specieKey);
-        resSpecies.put(specieKey, specie);
-      }
-      Veterinarian veterinarian = new Veterinarian(employeeKey, employeeName, resSpecies);
+
+      Map<String, Specie> assignedSpecies = Utility.filterTreeMap(_species, speciesKeys);
+
+      Veterinarian veterinarian = new Veterinarian(employeeKey, employeeName, assignedSpecies);
       _employees.put(employeeKey, veterinarian);
     }
-
 
     public void registerVaccine(String vaccineKey,
                                 String vaccineName,
@@ -316,21 +353,14 @@ public class Hotel implements Serializable {
       if(_vaccines.containsKey(vaccineKey)){
         throw new DuplicateVaccineKeyException(vaccineKey);
       }
-      
-    for (String specie : speciesKeys) {
-      if (!_species.containsKey(specie)) {/* lançar erro */}
-    }
 
-    Map<String, Specie> speciesVaccinated = new TreeMap<>();
-    for (String specieKey : speciesKeys) {
-      Specie specie = _species.get(specieKey);
-      speciesVaccinated.put(specieKey, specie);
+    Map<String, Specie> speciesVaccinated = Utility.filterTreeMap(_species, speciesKeys);
 
-    }
     Vaccine vaccine = new Vaccine(vaccineKey, vaccineName, 0, speciesVaccinated);
     _vaccines.put(vaccineKey, vaccine);
     }
-          /**
+
+  /**
    * Get whether the warehouse has been modified since it was last cleaned. The
    * warehouse is cleaned when it is saved to disk.
    *

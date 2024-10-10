@@ -10,13 +10,13 @@ import java.util.HashMap;
 
 import java.io.*;
 
-public class Groundskeeper extends Employee implements Serializable{
-    private Map<String, Habitat> _habitats;
+public class Groundskeeper extends Employee {
+    private Map<String, Habitat> _assignedHabitats;
 
 
-    public Groundskeeper(String key, String name, Map<String, Habitat> habitats) {
+    public Groundskeeper(String key, String name, Map<String, Habitat> assignedHabitats) {
         super(key, name);
-        _habitats = habitats;
+        _assignedHabitats = assignedHabitats;
     }
 
     @Override
@@ -28,10 +28,10 @@ public class Groundskeeper extends Employee implements Serializable{
     public String toString() {
         String trtMsg = "TRT|" + super.getKey() + "|" + super.getName();
         boolean first = true;
-        if (_habitats != null) {
+        if (_assignedHabitats != null) {
             trtMsg += "|";
         }
-        for (Habitat h : _habitats.values()) {
+        for (Habitat h : _assignedHabitats.values()) {
             if (!first) {
                 trtMsg += ",";
             }
