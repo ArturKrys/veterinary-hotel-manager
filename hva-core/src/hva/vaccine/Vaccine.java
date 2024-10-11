@@ -28,10 +28,10 @@ public class Vaccine implements Serializable{
         boolean first = true; // Para rastrear o primeiro elemento
 
         if (_species == null || _species.isEmpty()) {
-          return trtMsg;
+          return vaccineMsg;
         }
         else {
-          trtMsg += "|";
+          vaccineMsg += "|";
         }
 
         for (Specie s : _species.values()) {

@@ -29,10 +29,10 @@ public class Veterinarian extends Employee {
         boolean first = true;
 
         if (_assignedSpecies == null || _assignedSpecies.isEmpty()) {
-          return trtMsg;
+          return vetMsg;
         }
         else {
-          trtMsg += "|";
+          vetMsg += "|";
         }
 
         for (Specie s : _assignedSpecies.values()) {
