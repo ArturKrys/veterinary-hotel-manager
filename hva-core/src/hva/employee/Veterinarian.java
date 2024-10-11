@@ -28,9 +28,13 @@ public class Veterinarian extends Employee {
         String vetMsg = "VET|" + super.getKey() + "|" + super.getName();
         boolean first = true;
 
-        if (_assignedSpecies != null || !_assignedSpecies.isEmpty()) {
-            vetMsg += "|";
+        if (_assignedSpecies == null || _assignedSpecies.isEmpty()) {
+          return trtMsg;
         }
+        else {
+          trtMsg += "|";
+        }
+
         for (Specie s : _assignedSpecies.values()) {
             if (!first) {
                 vetMsg += ",";

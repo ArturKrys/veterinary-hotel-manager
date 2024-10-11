@@ -26,9 +26,14 @@ public class Vaccine implements Serializable{
     public String toString() {
         String vaccineMsg = "VACINA|" + _key + "|" + _name + "|" + _timesused;
         boolean first = true; // Para rastrear o primeiro elemento
-        if (_species != null || !_species.isEmpty()) {
-            vaccineMsg += "|";
+
+        if (_species == null || _species.isEmpty()) {
+          return trtMsg;
         }
+        else {
+          trtMsg += "|";
+        }
+
         for (Specie s : _species.values()) {
             if (!first) {
                 vaccineMsg += ","; // Adiciona a vírgula apenas após o primeiro elemento

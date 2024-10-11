@@ -28,9 +28,14 @@ public class Groundskeeper extends Employee {
     public String toString() {
         String trtMsg = "TRT|" + super.getKey() + "|" + super.getName();
         boolean first = true;
-        if (_assignedHabitats != null || !_assignedHabitats.isEmpty()) {
-            trtMsg += "|";
+
+        if (_assignedHabitats == null || _assignedHabitats.isEmpty()) {
+          return trtMsg;
         }
+        else {
+          trtMsg += "|";
+        }
+
         for (Habitat h : _assignedHabitats.values()) {
             if (!first) {
                 trtMsg += ",";
