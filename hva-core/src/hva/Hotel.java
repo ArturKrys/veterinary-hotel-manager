@@ -239,7 +239,7 @@ public class Hotel implements Serializable {
         String vaccinekey = fields[1];
         String vaccineName = fields[2];
         String[] speciesVaccinated = (fields.length == 4) ? fields[3].split(",") : null;
-        registerVaccine(fields[1], fields[2], fields[3].split(","));
+        registerVaccine(vaccinekey, vaccineName, speciesVaccinated);
       } catch (DuplicateVaccineKeyException e) {
         throw new IllegalEntryException(fields);
       }
