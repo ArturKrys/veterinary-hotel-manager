@@ -254,6 +254,7 @@ public class Hotel implements Serializable {
 
       Specie specie = new Specie(specieKey, specieName);
       _species.put(specieKey, specie);
+      dirty();
     }
 
 
@@ -268,6 +269,7 @@ public class Hotel implements Serializable {
 
       Tree tree = new EvergreenTree(treeKey, treeName, age, cleaningDificulty);
       _trees.put(treeKey, tree);
+      dirty();
     }
 
     public void registerDecidousTree(String treeKey,
@@ -281,8 +283,8 @@ public class Hotel implements Serializable {
 
       Tree tree = new DeciduousTree(treeKey, treeName, age, cleaningDificulty);
       _trees.put(treeKey, tree);
+      dirty();
     }
-
 
     public void registerHabitat(String habitatKey,
                                 String habitatName,
@@ -297,6 +299,7 @@ public class Hotel implements Serializable {
 
       Habitat habitat = new Habitat(habitatKey, habitatName, area, treesPlanted);
       _habitats.put(habitatKey, habitat);
+      dirty();
     }
 
     public void registerAnimal(String animalKey,
@@ -316,6 +319,7 @@ public class Hotel implements Serializable {
 
       Animal newAnimal = new Animal(animalKey, animalName, specie, habitat);
       _animals.put(animalKey, newAnimal);
+      dirty();
     }
 
     public void registerGroundskeeper(String employeeKey,
@@ -330,6 +334,7 @@ public class Hotel implements Serializable {
 
       Groundskeeper groundskeeper = new Groundskeeper(employeeKey, employeeName, assignedHabitats);
       _employees.put(employeeKey, groundskeeper);
+      dirty();
     }
 
     public void registerVeterinarian(String employeeKey,
@@ -344,6 +349,7 @@ public class Hotel implements Serializable {
 
       Veterinarian veterinarian = new Veterinarian(employeeKey, employeeName, assignedSpecies);
       _employees.put(employeeKey, veterinarian);
+      dirty();
     }
 
     public void registerVaccine(String vaccineKey,
@@ -358,6 +364,7 @@ public class Hotel implements Serializable {
 
     Vaccine vaccine = new Vaccine(vaccineKey, vaccineName, 0, speciesVaccinated);
     _vaccines.put(vaccineKey, vaccine);
+    dirty();
     }
 
   /**
@@ -375,5 +382,13 @@ public class Hotel implements Serializable {
    */
   public void clean() {
     _dirty = false;
+  }
+
+  /**
+   * Turn the dirty flag on to indicate a modification has occurred since last
+   * clean-up (i.e. saved).
+   */
+  private void dirty() {
+    _dirty = true;
   }
 }

@@ -30,7 +30,6 @@ public class HotelManager {
   public void save() throws IOException, FileNotFoundException, MissingFileAssociationException {
     if (_filename == null || _filename.isBlank())
       throw new MissingFileAssociationException();
-
     if (_hotel.isDirty()) {
       try (ObjectOutputStream out = new ObjectOutputStream(
                                     new BufferedOutputStream(
