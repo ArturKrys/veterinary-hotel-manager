@@ -49,6 +49,6 @@ public class Habitat implements Serializable{
 
     @Override
     public String toString() {
-        return "HABITAT | " + _key + " | " + _name + " | " + _area + " | " + _treesCount + "\n";
+        return "HABITAT|" + _key + "|" + _name + "|" + _area + "|" + _treesCount;
     }
 }
