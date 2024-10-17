@@ -97,4 +97,16 @@ public class HotelManager {
 
     public Hotel getHotel() { return _hotel; } /* copied from DM's video in order to compile the code */
 
+    /**
+     * @return changed?
+     */
+    public boolean changed() {return _hotel.isDirty();}
+    
+    /**
+     * Reset the hotel.
+     */
+    public void reset() {
+      _hotel = new Hotel();
+      _filename = null;
+    }
 }

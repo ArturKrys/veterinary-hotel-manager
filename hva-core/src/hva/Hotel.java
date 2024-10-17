@@ -20,15 +20,16 @@ import hva.habitat.Tree;
 import hva.habitat.EvergreenTree;
 import hva.habitat.DeciduousTree;
 import hva.vaccine.Vaccine;
-import hva.util.Utility;
 import hva.util.NaturalTextComparator;
 
 import java.io.*;
 import java.util.Map;
 import java.util.TreeMap;
-import java.util.HashMap;
+import java.util.Set;
+import java.util.HashSet;
+import java.util.Arrays;
 import java.util.Collection;
-
+import java.util.stream.Collectors;
 
 //FIXME import other Java classes
 //FIXME import project classes
@@ -295,7 +296,17 @@ public class Hotel implements Serializable {
         throw new DuplicateHabitatKeyException(habitatKey);
       }
 
-      Map<String, Tree> treesPlanted = Utility.filterTreeMap(_trees, treesKeys);
+      //more effiecient search
+      Set<String> keysSet = new HashSet<>(Arrays.asList(treesKeys));
+
+      Map<String, Tree> treesPlanted = _trees.entrySet().stream()
+          .filter(entry -> keysSet.contains(entry.getKey())) // Relevant keys
+          .collect(Collectors.toMap(
+              Map.Entry::getKey,
+              Map.Entry::getValue,
+              (oldValue, newValue) -> oldValue, // Solve conflicts
+              () -> new TreeMap<>(new NaturalTextComparator())
+          ));
 
       Habitat habitat = new Habitat(habitatKey, habitatName, area, treesPlanted);
       _habitats.put(habitatKey, habitat);
@@ -330,7 +341,17 @@ public class Hotel implements Serializable {
         throw new DuplicateEmployeeKeyException(employeeKey);
       }
 
-      Map<String, Habitat> assignedHabitats = Utility.filterTreeMap(_habitats, habitatKeys);
+    // more efficient search
+    Set<String> keysSet = new HashSet<>(Arrays.asList(habitatKeys));
+
+    Map<String, Habitat> assignedHabitats = _habitats.entrySet().stream()
+        .filter(entry -> keysSet.contains(entry.getKey()))  // Relevant keys
+        .collect(Collectors.toMap(
+            Map.Entry::getKey,
+            Map.Entry::getValue,
+            (oldValue, newValue) -> oldValue,  // Solev conflicts
+            () -> new TreeMap<>(new NaturalTextComparator())
+        ));
 
       Groundskeeper groundskeeper = new Groundskeeper(employeeKey, employeeName, assignedHabitats);
       _employees.put(employeeKey, groundskeeper);
@@ -345,7 +366,17 @@ public class Hotel implements Serializable {
         throw new DuplicateEmployeeKeyException(employeeKey);
       }
 
-      Map<String, Specie> assignedSpecies = Utility.filterTreeMap(_species, speciesKeys);
+    // more efficient search
+    Set<String> keysSet = new HashSet<>(Arrays.asList(speciesKeys));
+
+    Map<String, Specie> assignedSpecies = _species.entrySet().stream()
+        .filter(entry -> keysSet.contains(entry.getKey()))  // Relevant keys
+        .collect(Collectors.toMap(
+            Map.Entry::getKey,
+            Map.Entry::getValue,
+            (oldValue, newValue) -> oldValue,  // Solev conflicts
+            () -> new TreeMap<>(new NaturalTextComparator())
+        ));
 
       Veterinarian veterinarian = new Veterinarian(employeeKey, employeeName, assignedSpecies);
       _employees.put(employeeKey, veterinarian);
@@ -360,7 +391,17 @@ public class Hotel implements Serializable {
         throw new DuplicateVaccineKeyException(vaccineKey);
       }
 
-    Map<String, Specie> speciesVaccinated = Utility.filterTreeMap(_species, speciesKeys);
+        // more efficient search
+        Set<String> keysSet = new HashSet<>(Arrays.asList(speciesKeys));
+
+        Map<String, Specie> speciesVaccinated = _species.entrySet().stream()
+            .filter(entry -> keysSet.contains(entry.getKey()))  // Relevant keys
+            .collect(Collectors.toMap(
+                Map.Entry::getKey,
+                Map.Entry::getValue,
+                (oldValue, newValue) -> oldValue,  // Solev conflicts
+                () -> new TreeMap<>(new NaturalTextComparator())
+            ));
 
     Vaccine vaccine = new Vaccine(vaccineKey, vaccineName, 0, speciesVaccinated);
     _vaccines.put(vaccineKey, vaccine);

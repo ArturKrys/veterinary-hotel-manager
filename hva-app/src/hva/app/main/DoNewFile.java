@@ -1,11 +1,9 @@
 package hva.app.main;
 
 import hva.HotelManager;
-import hva.exceptions.MissingFileAssociationException;
 import pt.tecnico.uilib.forms.Form;
 import pt.tecnico.uilib.menus.Command;
 import pt.tecnico.uilib.menus.CommandException;
-import java.io.IOException;
 
 class DoNewFile extends Command<HotelManager> {
     DoNewFile(HotelManager receiver) {
@@ -14,18 +12,10 @@ class DoNewFile extends Command<HotelManager> {
 
     @Override
     protected final void execute() throws CommandException {
-      try {
-        saveAs();
-      } catch (IOException e) {
-        e.printStackTrace();
+      if (_receiver.changed() && Form.confirm(Prompt.saveBeforeExit())) {
+        DoSaveFile save = new DoSaveFile(_receiver);
+        save.execute();
       }
-    }
-
-    private void saveAs() throws IOException {
-      try {
-        _receiver.saveAs(Form.requestString(Prompt.newSaveAs()));
-      } catch (MissingFileAssociationException e) {
-        saveAs();
-      }
+      _receiver.reset();
     }
 }
