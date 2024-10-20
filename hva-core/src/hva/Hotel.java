@@ -296,8 +296,11 @@ public class Hotel implements Serializable {
         throw new DuplicateHabitatKeyException(habitatKey);
       }
 
-      //more effiecient search
-      Set<String> keysSet = new HashSet<>(Arrays.asList(treesKeys));
+    // more eficient search
+    // Verifica se treesKeys é nulo e usa uma lista vazia se necessário
+    Set<String> keysSet = treesKeys != null
+        ? new HashSet<>(Arrays.asList(treesKeys))
+        : new HashSet<>();  // Conjunto vazio se treesKeys for nulo
 
       Map<String, Tree> treesPlanted = _trees.entrySet().stream()
           .filter(entry -> keysSet.contains(entry.getKey())) // Relevant keys
@@ -341,8 +344,11 @@ public class Hotel implements Serializable {
         throw new DuplicateEmployeeKeyException(employeeKey);
       }
 
-    // more efficient search
-    Set<String> keysSet = new HashSet<>(Arrays.asList(habitatKeys));
+    // more eficient search
+    // Verifica se treesKeys é nulo e usa uma lista vazia se necessário
+    Set<String> keysSet = habitatKeys != null
+        ? new HashSet<>(Arrays.asList(habitatKeys))
+        : new HashSet<>();  // Conjunto vazio se treesKeys for nulo
 
     Map<String, Habitat> assignedHabitats = _habitats.entrySet().stream()
         .filter(entry -> keysSet.contains(entry.getKey()))  // Relevant keys
@@ -366,8 +372,11 @@ public class Hotel implements Serializable {
         throw new DuplicateEmployeeKeyException(employeeKey);
       }
 
-    // more efficient search
-    Set<String> keysSet = new HashSet<>(Arrays.asList(speciesKeys));
+    // more eficient search
+    // Verifica se treesKeys é nulo e usa uma lista vazia se necessário
+    Set<String> keysSet = speciesKeys != null
+        ? new HashSet<>(Arrays.asList(speciesKeys))
+        : new HashSet<>();  // Conjunto vazio se treesKeys for nulo
 
     Map<String, Specie> assignedSpecies = _species.entrySet().stream()
         .filter(entry -> keysSet.contains(entry.getKey()))  // Relevant keys
@@ -391,8 +400,11 @@ public class Hotel implements Serializable {
         throw new DuplicateVaccineKeyException(vaccineKey);
       }
 
-        // more efficient search
-        Set<String> keysSet = new HashSet<>(Arrays.asList(speciesKeys));
+    // more eficient search
+    // Verifica se treesKeys é nulo e usa uma lista vazia se necessário
+    Set<String> keysSet = speciesKeys != null
+        ? new HashSet<>(Arrays.asList(speciesKeys))
+        : new HashSet<>();  // Conjunto vazio se treesKeys for nulo
 
         Map<String, Specie> speciesVaccinated = _species.entrySet().stream()
             .filter(entry -> keysSet.contains(entry.getKey()))  // Relevant keys
