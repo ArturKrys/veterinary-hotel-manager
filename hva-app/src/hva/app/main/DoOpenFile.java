@@ -11,13 +11,17 @@ import pt.tecnico.uilib.menus.CommandException;
 class DoOpenFile extends Command<HotelManager> {
     DoOpenFile(HotelManager receiver) {
         super(Label.OPEN_FILE, receiver);
-        addStringField("fileName", Prompt.openFile());
     }
 
     @Override
     protected final void execute() throws CommandException {
       try {
-        _receiver.load(stringField("fileName"));
+          if (_receiver.changed() && Form.confirm(Prompt.saveBeforeExit())) {
+            DoSaveFile save = new DoSaveFile(_receiver);
+            save.execute();
+          }
+          String fileName = Form.requestString(Prompt.openFile());
+        _receiver.load(fileName);
       } catch (UnavailableFileException e) {
         throw new FileOpenFailedException(e);
       }
