@@ -4,6 +4,7 @@ po-uilib
 .vscode
 .idea
 .DS_Store
+*.iml
 
 /* generated files by java */
 *.jar

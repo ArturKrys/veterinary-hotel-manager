@@ -19,6 +19,7 @@ import hva.habitat.Habitat;
 import hva.habitat.Tree;
 import hva.habitat.EvergreenTree;
 import hva.habitat.DeciduousTree;
+import hva.habitat.season.SeasonOfYear;
 import hva.vaccine.Vaccine;
 import hva.util.NaturalTextComparator;
 
@@ -39,11 +40,11 @@ public class Hotel implements Serializable {
     @Serial
     private static final long serialVersionUID = 202407081733L;
 
-  /**
-   * Whether the hotel is in a dirty state, that is, if it was modified
-   * since the last time it was saved (or created).
-   */
-  private boolean _dirty = false;
+    /**
+     * Whether the hotel is in a dirty state, that is, if it was modified
+     * since the last time it was saved (or created).
+     */
+    private boolean _dirty = false;
 
     private Map<String, Animal> _animals = new TreeMap<>(new NaturalTextComparator());
     private Map<String, Specie> _species = new TreeMap<>(new NaturalTextComparator());
@@ -51,6 +52,8 @@ public class Hotel implements Serializable {
     private Map<String, Employee> _employees = new TreeMap<>(new NaturalTextComparator());
     private Map<String, Vaccine> _vaccines = new TreeMap<>(new NaturalTextComparator());
     private Map<String, Tree> _trees = new TreeMap<>(new NaturalTextComparator());
+
+    private SeasonOfYear seasonOFyear = new SeasonOfYear();
 
     public Collection<Habitat> getHabitats() {
         return _habitats.values();
@@ -268,7 +271,7 @@ public class Hotel implements Serializable {
         throw new DuplicateTreeKeyException(treeKey);
       }
 
-      Tree tree = new EvergreenTree(treeKey, treeName, age, cleaningDificulty);
+      Tree tree = new EvergreenTree(treeKey, treeName, age, cleaningDificulty, seasonOFyear);
       _trees.put(treeKey, tree);
       dirty();
     }
@@ -282,7 +285,7 @@ public class Hotel implements Serializable {
         throw new DuplicateTreeKeyException(treeKey);
       }
 
-      Tree tree = new DeciduousTree(treeKey, treeName, age, cleaningDificulty);
+      Tree tree = new DeciduousTree(treeKey, treeName, age, cleaningDificulty, seasonOFyear);
       _trees.put(treeKey, tree);
       dirty();
     }

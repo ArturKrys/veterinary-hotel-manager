@@ -5,14 +5,13 @@ import hva.habitat.Tree;
 import java.util.Map;
 import java.util.HashMap;
 
-import java.io.*;
+import java.io.Serializable;
 
 public class Habitat implements Serializable{
     private String _key;
     private String _name;
     private int _area;
     private Map<String, Tree> _trees;
-    private int _treesCount;
     //private Map<String, Species> _speciesInlfuenced;
     //private Map<String, Animal> _animals;
 
@@ -21,34 +20,28 @@ public class Habitat implements Serializable{
         _name = name;
         _area = area;
         _trees = trees;
-        _treesCount = trees.size();
-
     }
 
-    /*----------- getters -----------*/
-    public String getKey() {
-        return _key;
-    }
+    public String getKey() { return _key; }
 
-    public String getName() {
-        return _name;
-    }
-
-    public int getArea() {
-        return _area;
-    }
-
-    public Map<String, Tree> getTrees() {
-        return _trees;
-    }
-
-    /*----------- Tree Operations -----------*/
     public void addTree(Tree tree) {
         _trees.put(tree.getKey(), tree);
     }
 
+    public int getTreeCount() {return _trees.size(); }
+
     @Override
     public String toString() {
-        return "HABITAT|" + _key + "|" + _name + "|" + _area + "|" + _treesCount;
+      String habitatMsg = "HABITAT|" + _key + "|" + _name + "|" + _area + "|" + getTreeCount();
+
+      if (_trees == null || _trees.isEmpty()) {
+        return habitatMsg ;
+      }
+
+      for (Tree t : _trees.values()) {
+        habitatMsg += "\n" + t;
+      }
+
+      return habitatMsg;
     }
 }
