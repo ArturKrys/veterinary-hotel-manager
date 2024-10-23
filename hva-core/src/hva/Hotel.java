@@ -419,28 +419,28 @@ public class Hotel implements Serializable {
     dirty();
     }
 
-  /**
-   * Get whether the warehouse has been modified since it was last cleaned. The
-   * warehouse is cleaned when it is saved to disk.
-   *
-   * @return the value of the dirty flag
-   */
-  public boolean isDirty() {
-    return _dirty;
-  }
+    /**
+     * Get whether the warehouse has been modified since it was last cleaned. The
+     * warehouse is cleaned when it is saved to disk.
+     *
+     * @return the value of the dirty flag
+     */
+    public boolean isDirty() {
+      return _dirty;
+    }
 
-  /**
-   * Turn the dirty flag off to indicate the warehouse state has been saved.
-   */
-  public void clean() {
-    _dirty = false;
-  }
+    /**
+     * Turn the dirty flag off to indicate the warehouse state has been saved.
+     */
+    public void clean() {
+      _dirty = false;
+    }
 
-  /**
-   * Turn the dirty flag on to indicate a modification has occurred since last
-   * clean-up (i.e. saved).
-   */
-  private void dirty() {
-    _dirty = true;
-  }
+    /**
+     * Turn the dirty flag on to indicate a modification has occurred since last
+     * clean-up (i.e. saved).
+     */
+    private void dirty() {
+      _dirty = true;
+    }
 }
