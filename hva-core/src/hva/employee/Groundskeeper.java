@@ -2,17 +2,19 @@ package hva.employee;
 
 import hva.habitat.Habitat;
 import hva.employee.Employee;
+import hva.util.NaturalTextComparator;
 
 import java.io.Serializable;
-import java.util.Arrays;
 import java.util.Map;
-import java.util.HashMap;
-
-import java.io.*;
+import java.util.TreeMap;
 
 public class Groundskeeper extends Employee {
     private Map<String, Habitat> _assignedHabitats;
 
+    public Groundskeeper(String key, String name) {
+      super(key, name);
+      _assignedHabitats = new TreeMap<>(new NaturalTextComparator());
+    }
 
     public Groundskeeper(String key, String name, Map<String, Habitat> assignedHabitats) {
         super(key, name);
@@ -20,31 +22,18 @@ public class Groundskeeper extends Employee {
     }
 
     @Override
-    public int calculateWork() {
-        return 0;
+    public String getEmployeeType() {
+        return "TRT";
     }
 
     @Override
-    public String toString() {
-        String trtMsg = "TRT|" + super.getKey() + "|" + super.getName();
-        boolean first = true;
-
-        if (_assignedHabitats == null || _assignedHabitats.isEmpty()) {
-          return trtMsg;
-        }
-        else {
-          trtMsg += "|";
+    public String getAssignedDetails() {
+        if (_assignedHabitats.isEmpty()) {
+            return "";
         }
 
-        for (Habitat h : _assignedHabitats.values()) {
-            if (!first) {
-                trtMsg += ",";
-            }
-            trtMsg += h.getKey();
-            first = false;
-        }
-
-        return trtMsg;
+        return String.join(",", _assignedHabitats.values().stream()
+                                   .map(Habitat::getKey)
+                                   .toArray(String[]::new));
     }
-
 }

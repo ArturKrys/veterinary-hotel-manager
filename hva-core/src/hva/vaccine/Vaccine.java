@@ -1,33 +1,38 @@
 package hva.vaccine;
 
-import java.util.Arrays;
 import java.util.Map;
 import java.util.TreeMap;
+import java.io.Serializable;
 
 import hva.animal.Specie;
+import hva.util.NaturalTextComparator;
 
-import java.io.*;
 public class Vaccine implements Serializable{
     private String _key;
     private String _name;
-    private int _timesused;
+    private int _timesUsed;
     private Map<String, Specie> _species;
 
-    public Vaccine(String key, String name, int timesused, Map<String, Specie> species) {
+    public Vaccine(String key, String name, int timesUsed) {
+      _key = key;
+      _name = name;
+      _timesUsed = timesUsed;
+      _species = new TreeMap<>(new NaturalTextComparator());
+    }
+
+    public Vaccine(String key, String name, int timesUsed, Map<String, Specie> species) {
         _key = key;
         _name = name;
-        _timesused = timesused;
+        _timesUsed = timesUsed;
         _species = species;
     }
 
-
-
     @Override
     public String toString() {
-        String vaccineMsg = "VACINA|" + _key + "|" + _name + "|" + _timesused;
+        String vaccineMsg = "VACINA|" + _key + "|" + _name + "|" + _timesUsed;
         boolean first = true; // Para rastrear o primeiro elemento
 
-        if (_species == null || _species.isEmpty()) {
+        if (_species.isEmpty()) {
           return vaccineMsg;
         }
         else {

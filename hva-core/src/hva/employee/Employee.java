@@ -1,32 +1,30 @@
 package hva.employee;
 
-import java.io.*;
+import java.io.Serializable;
 
-public abstract class Employee implements Serializable{
-    private String _key;
-    private String _name;
-    // private SatisfactionCalculator _satisfactionCalculation;
+public abstract class Employee implements Serializable {
+  private String key;
+  private String name;
 
-    public Employee(String key, String name) {
-        _key = key;
-        _name = name;
-    }
+  public Employee(String key, String name) {
+      this.key = key;
+      this.name = name;
+  }
 
+  public String getKey() { return key; }
 
-    /*----------- getters -----------*/
-    public String getKey() {
-        return _key;
-    }
+  public abstract String getEmployeeType();
+  public abstract String getAssignedDetails();
 
-    public String getName() {
-        return _name;
-    }
+  @Override
+  public String toString() {
+      String msg = getEmployeeType() + "|" + key + "|" + name;
+      String details = getAssignedDetails();
 
-    public int calculateSatisfaction() {
-        return 0;
-    }
+      if (details.isEmpty()) {
+          return msg;
+      }
 
-    public abstract int calculateWork();
-
-
+      return msg + "|" + details;
+  }
 }

@@ -3,15 +3,19 @@ package hva.employee;
 import hva.animal.Animal;
 import hva.animal.Specie;
 import hva.employee.Employee;
+import hva.util.NaturalTextComparator;
 
 import java.util.Arrays;
 import java.util.Map;
-import java.util.HashMap;
-
-import java.io.*;
+import java.util.TreeMap;
 
 public class Veterinarian extends Employee {
     private Map<String, Specie> _assignedSpecies;
+
+    public Veterinarian(String key, String name) {
+      super(key, name);
+      _assignedSpecies = new TreeMap<>(new NaturalTextComparator());
+    }
 
     public Veterinarian(String key, String name, Map<String, Specie> assignedSpecies) {
         super(key, name);
@@ -19,30 +23,18 @@ public class Veterinarian extends Employee {
     }
 
     @Override
-    public int calculateWork() {
-        return 0;
+    public String getEmployeeType() {
+        return "VET";
     }
 
     @Override
-    public String toString() {
-        String vetMsg = "VET|" + super.getKey() + "|" + super.getName();
-        boolean first = true;
-
-        if (_assignedSpecies == null || _assignedSpecies.isEmpty()) {
-          return vetMsg;
-        }
-        else {
-          vetMsg += "|";
+    public String getAssignedDetails() {
+        if (_assignedSpecies.isEmpty()) {
+            return "";
         }
 
-        for (Specie s : _assignedSpecies.values()) {
-            if (!first) {
-                vetMsg += ",";
-            }
-            vetMsg += s.getKey();
-            first = false;
-        }
-
-        return vetMsg;
+        return String.join(",", _assignedSpecies.values().stream()
+                                    .map(Specie::getKey)
+                                    .toArray(String[]::new));
     }
 }

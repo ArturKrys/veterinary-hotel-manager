@@ -257,7 +257,6 @@ public class Hotel implements Serializable {
       dirty();
     }
 
-
     public void registerEvergreenTree(String treeKey,
                                       String treeName,
                                       int age,
@@ -295,22 +294,26 @@ public class Hotel implements Serializable {
         throw new DuplicateHabitatKeyException(habitatKey);
       }
 
-    // more eficient search
-    // Verifica se treesKeys é nulo e usa uma lista vazia se necessário
-    Set<String> keysSet = treesKeys != null
-        ? new HashSet<>(Arrays.asList(treesKeys))
-        : new HashSet<>();  // Conjunto vazio se treesKeys for nulo
+      Habitat habitat;
 
-      Map<String, Tree> treesPlanted = _trees.entrySet().stream()
-          .filter(entry -> keysSet.contains(entry.getKey())) // Relevant keys
-          .collect(Collectors.toMap(
-              Map.Entry::getKey,
-              Map.Entry::getValue,
-              (oldValue, newValue) -> oldValue, // Solve conflicts
-              () -> new TreeMap<>(new NaturalTextComparator())
-          ));
+      if (treesKeys == null) {
+        habitat = new Habitat(habitatKey, habitatName, area);
+      }
+      else {
+        // more eficient search
+        Set<String> keysSet = new HashSet<>(Arrays.asList(treesKeys));
 
-      Habitat habitat = new Habitat(habitatKey, habitatName, area, treesPlanted);
+        Map<String, Tree> treesPlanted = _trees.entrySet().stream()
+              .filter(entry -> keysSet.contains(entry.getKey())) // Relevant keys
+              .collect(Collectors.toMap(
+                  Map.Entry::getKey,
+                  Map.Entry::getValue,
+                  (oldValue, newValue) -> oldValue, // Solve conflicts
+                  () -> new TreeMap<>(new NaturalTextComparator())
+              ));
+        habitat = new Habitat(habitatKey, habitatName, area, treesPlanted);
+      }
+
       _habitats.put(habitatKey, habitat);
       dirty();
     }
@@ -342,23 +345,27 @@ public class Hotel implements Serializable {
       if(_employees.containsKey(employeeKey)){
         throw new DuplicateEmployeeKeyException(employeeKey);
       }
+      Groundskeeper groundskeeper;
 
-    // more eficient search
-    // Verifica se treesKeys é nulo e usa uma lista vazia se necessário
-    Set<String> keysSet = habitatKeys != null
-        ? new HashSet<>(Arrays.asList(habitatKeys))
-        : new HashSet<>();  // Conjunto vazio se treesKeys for nulo
+      if (habitatKeys == null) {
+        groundskeeper = new Groundskeeper(employeeKey, employeeName);
+      }
+      else {
+        // more eficient search
+        Set<String> keysSet = new HashSet<>(Arrays.asList(habitatKeys));
 
-    Map<String, Habitat> assignedHabitats = _habitats.entrySet().stream()
-        .filter(entry -> keysSet.contains(entry.getKey()))  // Relevant keys
-        .collect(Collectors.toMap(
-            Map.Entry::getKey,
-            Map.Entry::getValue,
-            (oldValue, newValue) -> oldValue,  // Solev conflicts
-            () -> new TreeMap<>(new NaturalTextComparator())
-        ));
+        Map<String, Habitat> assignedHabitats = _habitats.entrySet().stream()
+            .filter(entry -> keysSet.contains(entry.getKey()))  // Relevant keys
+            .collect(Collectors.toMap(
+                Map.Entry::getKey,
+                Map.Entry::getValue,
+                (oldValue, newValue) -> oldValue,  // Solev conflicts
+                () -> new TreeMap<>(new NaturalTextComparator())
+            ));
 
-      Groundskeeper groundskeeper = new Groundskeeper(employeeKey, employeeName, assignedHabitats);
+        groundskeeper = new Groundskeeper(employeeKey, employeeName, assignedHabitats);
+      }
+
       _employees.put(employeeKey, groundskeeper);
       dirty();
     }
@@ -371,22 +378,26 @@ public class Hotel implements Serializable {
         throw new DuplicateEmployeeKeyException(employeeKey);
       }
 
-    // more eficient search
-    // Verifica se treesKeys é nulo e usa uma lista vazia se necessário
-    Set<String> keysSet = speciesKeys != null
-        ? new HashSet<>(Arrays.asList(speciesKeys))
-        : new HashSet<>();  // Conjunto vazio se treesKeys for nulo
+      Veterinarian veterinarian;
 
-    Map<String, Specie> assignedSpecies = _species.entrySet().stream()
-        .filter(entry -> keysSet.contains(entry.getKey()))  // Relevant keys
-        .collect(Collectors.toMap(
-            Map.Entry::getKey,
-            Map.Entry::getValue,
-            (oldValue, newValue) -> oldValue,  // Solev conflicts
-            () -> new TreeMap<>(new NaturalTextComparator())
-        ));
+      if (speciesKeys == null) {
+        veterinarian = new Veterinarian(employeeKey, employeeName);
+      }
+      else {
+        // more eficient search
+        Set<String> keysSet = new HashSet<>(Arrays.asList(speciesKeys));
 
-      Veterinarian veterinarian = new Veterinarian(employeeKey, employeeName, assignedSpecies);
+        Map<String, Specie> assignedSpecies = _species.entrySet().stream()
+            .filter(entry -> keysSet.contains(entry.getKey()))  // Relevant keys
+            .collect(Collectors.toMap(
+                Map.Entry::getKey,
+                Map.Entry::getValue,
+                (oldValue, newValue) -> oldValue,  // Solev conflicts
+                () -> new TreeMap<>(new NaturalTextComparator())
+            ));
+          veterinarian = new Veterinarian(employeeKey, employeeName, assignedSpecies);
+      }
+
       _employees.put(employeeKey, veterinarian);
       dirty();
     }
@@ -399,11 +410,14 @@ public class Hotel implements Serializable {
         throw new DuplicateVaccineKeyException(vaccineKey);
       }
 
-    // more eficient search
-    // Verifica se treesKeys é nulo e usa uma lista vazia se necessário
-    Set<String> keysSet = speciesKeys != null
-        ? new HashSet<>(Arrays.asList(speciesKeys))
-        : new HashSet<>();  // Conjunto vazio se treesKeys for nulo
+      Vaccine vaccine;
+
+      if (speciesKeys == null) {
+        vaccine = new Vaccine(vaccineKey, vaccineName, 0);
+      }
+      else {
+        // more eficient search
+        Set<String> keysSet = new HashSet<>(Arrays.asList(speciesKeys));
 
         Map<String, Specie> speciesVaccinated = _species.entrySet().stream()
             .filter(entry -> keysSet.contains(entry.getKey()))  // Relevant keys
@@ -414,9 +428,11 @@ public class Hotel implements Serializable {
                 () -> new TreeMap<>(new NaturalTextComparator())
             ));
 
-    Vaccine vaccine = new Vaccine(vaccineKey, vaccineName, 0, speciesVaccinated);
-    _vaccines.put(vaccineKey, vaccine);
-    dirty();
+        vaccine = new Vaccine(vaccineKey, vaccineName, 0, speciesVaccinated);
+      }
+
+      _vaccines.put(vaccineKey, vaccine);
+      dirty();
     }
 
     /**
