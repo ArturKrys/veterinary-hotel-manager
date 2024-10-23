@@ -9,6 +9,7 @@ import hva.exceptions.DuplicateVaccineKeyException;
 import hva.exceptions.BadEntryException;
 import hva.exceptions.IllegalEntryException;
 import hva.exceptions.ImportFileException;
+import hva.exceptions.NoResponsibilityException;
 
 import hva.animal.Animal;
 import hva.animal.Specie;
@@ -54,6 +55,41 @@ public class Hotel implements Serializable {
     private Map<String, Tree> _trees = new TreeMap<>(new NaturalTextComparator());
 
     private SeasonOfYear seasonOFyear = new SeasonOfYear();
+
+
+    public void changeHabitatArea(String id, int area){
+      _habitats.get(id).setArea(area);
+    }
+
+    public void transferToHabitat(String animalKey, String habitatKey){
+      Animal animal = _animals.get(animalKey);
+      Habitat habitat = _habitats.get(habitatKey);
+      animal.setHabitat(habitat);
+    }
+
+    public void addResponsibility(String id,
+                                 String responsibilityKey)
+        throws NoResponsibilityException {
+
+        Employee employee = _employees.get(id);
+
+        if(employee instanceof Groundskeeper){
+          Groundskeeper groundskeeper = (Groundskeeper) employee;
+          if(!_habitats.containsKey(responsibilityKey)){
+            throw new NoResponsibilityException(id, responsibilityKey);
+          }
+          Habitat habitat = _habitats.get(responsibilityKey);
+          groundskeeper.addHabitat(habitat);
+
+        } else if(employee instanceof Veterinarian){
+          Veterinarian veterinarian = (Veterinarian) employee;
+          if(!_species.containsKey(responsibilityKey)){
+            throw new NoResponsibilityException(id, responsibilityKey);
+          }
+          Specie specie = _species.get(responsibilityKey);
+          veterinarian.addSpecies(specie);
+        }
+    }
 
     public Collection<Habitat> getHabitats() {
         return _habitats.values();

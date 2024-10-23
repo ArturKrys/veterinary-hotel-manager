@@ -20,7 +20,7 @@ public class Habitat implements Serializable{
       _name = name;
       _area = area;
       _trees = new TreeMap<>(new NaturalTextComparator());
-  }
+    }
 
     public Habitat(String key, String name, int area, Map<String, Tree> trees) {
         _key = key;
@@ -29,13 +29,17 @@ public class Habitat implements Serializable{
         _trees = trees;
     }
 
-    public String getKey() { return _key; }
-
     public void addTree(Tree tree) {
         _trees.put(tree.getKey(), tree);
     }
 
+    /* getters */
+    public String getKey() { return _key; }
+
     public int getTreeCount() {return _trees.size(); }
+
+    /* setters */
+    public void setArea(int area) { _area = area; }
 
     @Override
     public String toString() {

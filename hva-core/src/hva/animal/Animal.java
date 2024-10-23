@@ -17,23 +17,10 @@ public class Animal implements Serializable{
         _specie = specie;
         _habitat = habitat;
     }
-
-    /*----------- getters -----------*/
-    public String getKey() {
-        return _key;
-    }
-
-    public String getName() {
-        return _name;
-    }
-
+    
     /*----------- setters -----------*/
-    public void setKey(String key) {
-        _key = key;
-    }
-
-    public void setName(String name) {
-        _name = name;
+    public void setHabitat (Habitat habitat){
+        _habitat = habitat;
     }
 
     public int calculateSatisfaction() {return 0;}

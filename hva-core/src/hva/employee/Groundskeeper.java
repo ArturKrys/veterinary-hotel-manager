@@ -21,6 +21,10 @@ public class Groundskeeper extends Employee {
         _assignedHabitats = assignedHabitats;
     }
 
+    public void addHabitat(Habitat habitat) {
+        _assignedHabitats.put(habitat.getKey(), habitat);
+    }
+
     @Override
     public String getEmployeeType() {
         return "TRT";

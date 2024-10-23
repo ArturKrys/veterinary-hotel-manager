@@ -9,12 +9,13 @@ class DoChangeHabitatArea extends Command<Hotel> {
 
     DoChangeHabitatArea(Hotel receiver) {
         super(Label.CHANGE_HABITAT_AREA, receiver);
-        //FIXME add command fields if needed
+        addStringField("id", Prompt.habitatKey());
+        addIntegerField("area",Prompt.habitatArea());
     }
 
     @Override
     protected void execute() throws CommandException {
-        //FIXME implement command
+        _receiver.changeHabitatArea(stringField("id"), integerField("area"));
     }
 
 }
