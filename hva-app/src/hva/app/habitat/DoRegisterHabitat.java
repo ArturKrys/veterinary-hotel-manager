@@ -3,18 +3,31 @@ package hva.app.habitat;
 import hva.Hotel;
 import pt.tecnico.uilib.menus.Command;
 import pt.tecnico.uilib.menus.CommandException;
-//FIXME import other classes if needed
+
+import hva.app.exceptions.DuplicateHabitatKeyException;
 
 class DoRegisterHabitat extends Command<Hotel> {
 
     DoRegisterHabitat(Hotel receiver) {
         super(Label.REGISTER_HABITAT, receiver);
-        //FIXME add command fields if needed
+        addStringField("id", Prompt.habitatKey());
+        addStringField("name", Prompt.habitatName());
+        addIntegerField("area", Prompt.habitatArea());
     }
 
     @Override
     protected void execute() throws CommandException {
-        //FIXME implement command
+        String[] trees = null;
+        try {
+            _receiver.registerHabitat(
+                stringField("id"),
+                stringField("name"),
+                integerField("area"),
+                trees
+            );
+        } catch (hva.exceptions.DuplicateHabitatKeyException e) {
+            throw new DuplicateHabitatKeyException(e.getKey());
+        }
     }
 
 }

@@ -73,7 +73,11 @@ public class Hotel implements Serializable {
 
     public Collection<Tree> getTrees() {
       return _trees.values();
-  }
+    }
+
+    public Map<String, Specie> getSpecies() {
+        return _species;
+    }
 
     /**
      * Import data (partners, batches, products) from a plain text file.
@@ -133,11 +137,7 @@ public class Hotel implements Serializable {
     */
     public void importSpecie(String[] fields) throws IllegalEntryException {
     /* Note: error should never happen since we assume the data of the files are correct */
-    try {
         registerSpecie(fields[1], fields[2]);
-      } catch (DuplicateSpecieKeyException e) {
-        throw new IllegalEntryException(fields);
-      }
     }
 
     /**
@@ -250,11 +250,7 @@ public class Hotel implements Serializable {
     }
 
     public void registerSpecie(String specieKey,
-                               String specieName)
-        throws DuplicateSpecieKeyException{
-      if( _species.containsKey(specieKey)){
-        throw new DuplicateSpecieKeyException(specieKey);
-      }
+                               String specieName){
 
       Specie specie = new Specie(specieKey, specieName);
       _species.put(specieKey, specie);

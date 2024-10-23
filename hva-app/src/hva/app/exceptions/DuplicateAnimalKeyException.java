@@ -11,4 +11,5 @@ public class DuplicateAnimalKeyException extends CommandException {
 	public DuplicateAnimalKeyException(String id) {
 		super(Message.duplicateAnimalKey(id));
 	}
+
 }
