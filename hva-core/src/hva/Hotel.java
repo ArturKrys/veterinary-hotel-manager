@@ -57,6 +57,31 @@ public class Hotel implements Serializable {
 
     private SeasonOfYear seasonOFyear = new SeasonOfYear();
 
+    public void addTreeToHabitat(String key,
+                                 String treeKey,
+                                 String treeName,
+                                 int age,
+                                 int cleaningDificulty,
+                                 String type)
+        throws UnknownHabitatKeyException, DuplicateTreeKeyException {
+      if (!_habitats.containsKey(key)) {
+        throw new UnknownHabitatKeyException(key);
+      }
+      if(_trees.containsKey(treeKey)){
+        throw new DuplicateTreeKeyException(treeKey);
+      }
+
+      Tree tree;
+      if (type.equals("PERENE")) {
+        tree = new EvergreenTree(treeKey, treeName, age, cleaningDificulty, seasonOFyear);
+      } else {
+        tree = new DeciduousTree(treeKey, treeName, age, cleaningDificulty, seasonOFyear);
+      }
+
+      _trees.put(treeKey, tree);
+      _habitats.get(key).addTree(tree);
+    }
+
 
     public void changeHabitatArea(String id,
                                   int area)

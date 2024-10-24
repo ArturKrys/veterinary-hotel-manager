@@ -10,6 +10,7 @@ class DoShowAllTreesInHabitat extends Command<Hotel> {
 
     DoShowAllTreesInHabitat(Hotel receiver) {
         super(Label.SHOW_TREES_IN_HABITAT, receiver);
+        addStringField("key", Prompt.habitatKey()); 
     }
 
     @Override
