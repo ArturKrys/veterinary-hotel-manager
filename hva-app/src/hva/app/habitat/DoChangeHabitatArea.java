@@ -3,7 +3,8 @@ package hva.app.habitat;
 import hva.Hotel;
 import pt.tecnico.uilib.menus.Command;
 import pt.tecnico.uilib.menus.CommandException;
-//FIXME import other classes if needed
+
+import hva.app.exceptions.UnknownHabitatKeyException;
 
 class DoChangeHabitatArea extends Command<Hotel> {
 
@@ -15,7 +16,14 @@ class DoChangeHabitatArea extends Command<Hotel> {
 
     @Override
     protected void execute() throws CommandException {
-        _receiver.changeHabitatArea(stringField("id"), integerField("area"));
+        try{
+            _receiver.changeHabitatArea(
+                stringField("id"),
+                integerField("area")
+            );
+        } catch (hva.exceptions.UnknownHabitatKeyException e) {
+            throw new UnknownHabitatKeyException(e.getKey());
+        }
     }
 
 }

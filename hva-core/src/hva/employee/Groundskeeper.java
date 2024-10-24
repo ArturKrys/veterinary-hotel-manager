@@ -25,6 +25,10 @@ public class Groundskeeper extends Employee {
         _assignedHabitats.put(habitat.getKey(), habitat);
     }
 
+    public void removeHabitat(Habitat habitat) {
+        _assignedHabitats.remove(habitat.getKey());
+    }
+
     @Override
     public String getEmployeeType() {
         return "TRT";

@@ -10,6 +10,7 @@ import hva.exceptions.BadEntryException;
 import hva.exceptions.IllegalEntryException;
 import hva.exceptions.ImportFileException;
 import hva.exceptions.NoResponsibilityException;
+import hva.exceptions.UnknownHabitatKeyException;
 
 import hva.animal.Animal;
 import hva.animal.Specie;
@@ -57,7 +58,12 @@ public class Hotel implements Serializable {
     private SeasonOfYear seasonOFyear = new SeasonOfYear();
 
 
-    public void changeHabitatArea(String id, int area){
+    public void changeHabitatArea(String id,
+                                  int area)
+        throws UnknownHabitatKeyException{
+      if(!_habitats.containsKey(id)){
+        throw new UnknownHabitatKeyException(id);
+      }
       _habitats.get(id).setArea(area);
     }
 
@@ -90,6 +96,31 @@ public class Hotel implements Serializable {
           veterinarian.addSpecies(specie);
         }
     }
+
+    public void removeResponsibility(String id,
+                                    String responsibilityKey)
+        throws NoResponsibilityException {
+
+        Employee employee = _employees.get(id);
+
+        if(employee instanceof Groundskeeper){
+          Groundskeeper groundskeeper = (Groundskeeper) employee;
+          if(!_habitats.containsKey(responsibilityKey)){
+            throw new NoResponsibilityException(id, responsibilityKey);
+          }
+          Habitat habitat = _habitats.get(responsibilityKey);
+          groundskeeper.removeHabitat(habitat);
+
+        } else if(employee instanceof Veterinarian){
+          Veterinarian veterinarian = (Veterinarian) employee;
+          if(!_species.containsKey(responsibilityKey)){
+            throw new NoResponsibilityException(id, responsibilityKey);
+          }
+          Specie specie = _species.get(responsibilityKey);
+          veterinarian.removeSpecies(specie);
+        }
+    }
+
 
     public Collection<Habitat> getHabitats() {
         return _habitats.values();

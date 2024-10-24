@@ -26,6 +26,10 @@ public class Veterinarian extends Employee {
         _assignedSpecies.put(specie.getKey(), specie);
     }
 
+    public void removeSpecies(Specie specie) {
+        _assignedSpecies.remove(specie.getKey());
+    }
+
     @Override
     public String getEmployeeType() {
         return "VET";

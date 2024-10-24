@@ -9,7 +9,9 @@ class DoChangeHabitatInfluence extends Command<Hotel> {
 
     DoChangeHabitatInfluence(Hotel receiver) {
         super(Label.CHANGE_HABITAT_INFLUENCE, receiver);
-        //FIXME add command fields if needed
+        addStringField("key", Prompt.habitatKey());
+        addStringField("speciesKey", hva.app.animal.Prompt.speciesKey());
+        addStringField("influence", Prompt.habitatInfluence());
     }
 
     @Override
