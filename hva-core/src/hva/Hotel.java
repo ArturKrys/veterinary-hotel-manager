@@ -80,8 +80,8 @@ public class Hotel implements Serializable {
 
       _trees.put(treeKey, tree);
       _habitats.get(key).addTree(tree);
+      dirty();
     }
-
 
     public void changeHabitatArea(String id,
                                   int area)
@@ -90,12 +90,18 @@ public class Hotel implements Serializable {
         throw new UnknownHabitatKeyException(id);
       }
       _habitats.get(id).setArea(area);
+      dirty();
     }
 
     public void transferToHabitat(String animalKey, String habitatKey){
       Animal animal = _animals.get(animalKey);
       Habitat habitat = _habitats.get(habitatKey);
+      Habitat oldHabitat = animal.getHabitat();
+
+      oldHabitat.removeAnimal(animal);
       animal.setHabitat(habitat);
+      habitat.addAnimal(animal);
+      dirty();
     }
 
     public void addResponsibility(String id,
@@ -111,7 +117,7 @@ public class Hotel implements Serializable {
           }
           Habitat habitat = _habitats.get(responsibilityKey);
           groundskeeper.addHabitat(habitat);
-
+          habitat.addGroundskeeper(groundskeeper);
         } else if(employee instanceof Veterinarian){
           Veterinarian veterinarian = (Veterinarian) employee;
           if(!_species.containsKey(responsibilityKey)){
@@ -119,7 +125,9 @@ public class Hotel implements Serializable {
           }
           Specie specie = _species.get(responsibilityKey);
           veterinarian.addSpecies(specie);
+          specie.addVeterinarian(veterinarian);
         }
+        dirty();
     }
 
     public void removeResponsibility(String id,
@@ -134,18 +142,24 @@ public class Hotel implements Serializable {
             throw new NoResponsibilityException(id, responsibilityKey);
           }
           Habitat habitat = _habitats.get(responsibilityKey);
+          habitat.removeGroundskeeper(groundskeeper);
           groundskeeper.removeHabitat(habitat);
-
+          dirty();
         } else if(employee instanceof Veterinarian){
           Veterinarian veterinarian = (Veterinarian) employee;
           if(!_species.containsKey(responsibilityKey)){
             throw new NoResponsibilityException(id, responsibilityKey);
           }
           Specie specie = _species.get(responsibilityKey);
+          specie.removeVeterinarian(veterinarian);
           veterinarian.removeSpecies(specie);
+          dirty();
         }
     }
 
+    public int getEmployeeSatisfaction(String key) {
+      return _employees.get(key).calculateSatisfaction();
+    }
 
     public Collection<Habitat> getHabitats() {
         return _habitats.values();
@@ -404,8 +418,10 @@ public class Hotel implements Serializable {
                   () -> new TreeMap<>(new NaturalTextComparator())
               ));
         habitat = new Habitat(habitatKey, habitatName, area, treesPlanted);
+        for (Tree tree : treesPlanted.values()) {
+          tree.setHabitat(habitat);
+        }
       }
-
       _habitats.put(habitatKey, habitat);
       dirty();
     }
@@ -425,8 +441,11 @@ public class Hotel implements Serializable {
       Specie specie = _species.get(specieKey);
       Habitat habitat = _habitats.get(habitatkey);
 
-      Animal newAnimal = new Animal(animalKey, animalName, specie, habitat);
-      _animals.put(animalKey, newAnimal);
+      Animal animal = new Animal(animalKey, animalName, specie, habitat);
+      specie.addAnimal(animal);
+      habitat.addAnimal(animal);
+      _animals.put(animalKey, animal);
+
       dirty();
     }
 
@@ -456,6 +475,9 @@ public class Hotel implements Serializable {
             ));
 
         groundskeeper = new Groundskeeper(employeeKey, employeeName, assignedHabitats);
+        for (Habitat habitat : assignedHabitats.values()) {
+            habitat.addGroundskeeper(groundskeeper);
+        }
       }
 
       _employees.put(employeeKey, groundskeeper);
@@ -488,6 +510,9 @@ public class Hotel implements Serializable {
                 () -> new TreeMap<>(new NaturalTextComparator())
             ));
           veterinarian = new Veterinarian(employeeKey, employeeName, assignedSpecies);
+          for (Specie specie : assignedSpecies.values()) {
+              specie.addVeterinarian(veterinarian);
+          }
       }
 
       _employees.put(employeeKey, veterinarian);
@@ -521,6 +546,9 @@ public class Hotel implements Serializable {
             ));
 
         vaccine = new Vaccine(vaccineKey, vaccineName, 0, speciesVaccinated);
+        for (Specie specie : speciesVaccinated.values()) {
+          specie.addVaccine(vaccine);
+        }
       }
 
       _vaccines.put(vaccineKey, vaccine);

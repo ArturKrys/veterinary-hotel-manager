@@ -9,12 +9,12 @@ class DoShowSatisfactionOfEmployee extends Command<Hotel> {
 
     DoShowSatisfactionOfEmployee(Hotel receiver) {
         super(Label.SHOW_SATISFACTION_OF_EMPLOYEE, receiver);
-        //FIXME add command fields if needed
+        addStringField("id", Prompt.employeeKey());
     }
 
     @Override
     protected void execute() throws CommandException {
-        //FIXME implement command
+        _display.popup(_receiver.getEmployeeSatisfaction(stringField("id")));
     }
 
 }

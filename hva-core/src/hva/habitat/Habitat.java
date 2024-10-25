@@ -1,7 +1,9 @@
 package hva.habitat;
 
-import hva.habitat.Tree;
 import hva.util.NaturalTextComparator;
+import hva.animal.Animal;
+import hva.habitat.Tree;
+import hva.employee.Groundskeeper;
 
 import java.util.Map;
 import java.util.TreeMap;
@@ -12,8 +14,9 @@ public class Habitat implements Serializable{
     private String _name;
     private int _area;
     private Map<String, Tree> _trees;
-    //private Map<String, Species> _speciesInlfuenced;
-    //private Map<String, Animal> _animals;
+    private Map<String, Animal> _animals = new TreeMap<>(new NaturalTextComparator());
+    private Map<String, Groundskeeper> _groundskeepersAssigned = new TreeMap<>(new NaturalTextComparator());
+    //private Map<String, Species, Integer> _speciesInlfuenced;
 
     public Habitat(String key, String name, int area) {
       _key = key;
@@ -33,10 +36,36 @@ public class Habitat implements Serializable{
         _trees.put(tree.getKey(), tree);
     }
 
+    public void addAnimal(Animal animal) {
+      _animals.put(animal.getKey(), animal);
+    }
+
+    public void removeAnimal(Animal animal) {
+      _animals.remove(animal.getKey());
+    }
+
+    public void addGroundskeeper(Groundskeeper groundskeeper) {
+        _groundskeepersAssigned.put(groundskeeper.getKey(), groundskeeper);
+    }
+
+    public void removeGroundskeeper(Groundskeeper groundskeeper) {
+      _groundskeepersAssigned.remove(groundskeeper.getKey());
+    }
+
+    public double calculateWork() {
+        return _area + 3 * getPopulation() + _trees.values().stream()
+                                                   .mapToDouble(Tree::calculateCleaningEffort)
+                                                   .sum();
+    }
+
+    public int obtainNumberGroundKeepersAssigned() { return _groundskeepersAssigned.size(); }
+
     /* getters */
     public String getKey() { return _key; }
 
-    public int getTreeCount() {return _trees.size(); }
+    public int getTreeCount() { return _trees.size(); }
+
+    public int getPopulation() { return _animals.size(); }
 
     /* setters */
     public void setArea(int area) { _area = area; }

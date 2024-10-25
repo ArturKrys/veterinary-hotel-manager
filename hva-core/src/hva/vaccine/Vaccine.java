@@ -27,6 +27,9 @@ public class Vaccine implements Serializable{
         _species = species;
     }
 
+    /* getters */
+    public String getKey() { return _key;}
+
     @Override
     public String toString() {
         String vaccineMsg = "VACINA|" + _key + "|" + _name + "|" + _timesUsed;

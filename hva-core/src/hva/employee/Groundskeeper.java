@@ -3,6 +3,7 @@ package hva.employee;
 import hva.habitat.Habitat;
 import hva.employee.Employee;
 import hva.util.NaturalTextComparator;
+import hva.employee.satisfaction.SatisfactionGroundskeeperStrategy;
 
 import java.io.Serializable;
 import java.util.Map;
@@ -12,12 +13,12 @@ public class Groundskeeper extends Employee {
     private Map<String, Habitat> _assignedHabitats;
 
     public Groundskeeper(String key, String name) {
-      super(key, name);
+      super(key, name, new SatisfactionGroundskeeperStrategy());
       _assignedHabitats = new TreeMap<>(new NaturalTextComparator());
     }
 
     public Groundskeeper(String key, String name, Map<String, Habitat> assignedHabitats) {
-        super(key, name);
+        super(key, name, new SatisfactionGroundskeeperStrategy());
         _assignedHabitats = assignedHabitats;
     }
 
@@ -28,6 +29,9 @@ public class Groundskeeper extends Employee {
     public void removeHabitat(Habitat habitat) {
         _assignedHabitats.remove(habitat.getKey());
     }
+
+    /* getters */
+    public Map<String, Habitat> getAssignedHabitats() { return _assignedHabitats; }
 
     @Override
     public String getEmployeeType() {

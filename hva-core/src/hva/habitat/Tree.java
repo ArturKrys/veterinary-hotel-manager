@@ -14,7 +14,6 @@ public abstract class Tree implements Serializable {
     private SeasonOfYear _seasonOfYear;
     private Habitat _habitat;
 
-
     public Tree(String key, String name, int age, int cleaningDificulty, SeasonOfYear seasonOfYear) {
         _key = key;
         _name = name;
@@ -45,9 +44,16 @@ public abstract class Tree implements Serializable {
     public abstract String obtainByologicalCycleFall();
     public abstract String obtainByologicalCycleWinter();
 
-    public abstract String getTipo();
 
+    /* getters */
     public String getKey() { return _key; }
+
+    /* setters */
+    public void setHabitat(Habitat habitat) {
+        _habitat = habitat;
+    }
+
+    public abstract String getTipo();
 
     @Override
     public String toString() {

@@ -17,7 +17,12 @@ public class Animal implements Serializable{
         _specie = specie;
         _habitat = habitat;
     }
-    
+
+    /*----------- getters -----------*/
+    public String getKey() { return _key; }
+
+    public Habitat getHabitat() { return _habitat; }
+
     /*----------- setters -----------*/
     public void setHabitat (Habitat habitat){
         _habitat = habitat;
