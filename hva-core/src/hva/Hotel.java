@@ -56,7 +56,7 @@ public class Hotel implements Serializable {
     private Map<String, Vaccine> _vaccines = new TreeMap<>(new NaturalTextComparator());
     private Map<String, Tree> _trees = new TreeMap<>(new NaturalTextComparator());
 
-    private SeasonOfYear seasonOFyear = new SeasonOfYear();
+    private SeasonOfYear _seasonOfYear = new SeasonOfYear();
 
     public void addTreeToHabitat(String key,
                                  String treeKey,
@@ -74,9 +74,9 @@ public class Hotel implements Serializable {
 
       Tree tree;
       if (type.equals("PERENE")) {
-        tree = new EvergreenTree(treeKey, treeName, age, cleaningDificulty, seasonOFyear);
+        tree = new EvergreenTree(treeKey, treeName, age, cleaningDificulty, _seasonOfYear);
       } else {
-        tree = new DeciduousTree(treeKey, treeName, age, cleaningDificulty, seasonOFyear);
+        tree = new DeciduousTree(treeKey, treeName, age, cleaningDificulty, _seasonOfYear);
       }
 
       _trees.put(treeKey, tree);
@@ -184,6 +184,10 @@ public class Hotel implements Serializable {
             habitat.addAdequacySpecie(specie, 0);
             break;
         }
+    }
+
+    public int advanceSeason() {
+        return _seasonOfYear.changeSeason();
     }
 
     public Collection<Habitat> getHabitats() {
@@ -397,7 +401,7 @@ public class Hotel implements Serializable {
         throw new DuplicateTreeKeyException(treeKey);
       }
 
-      Tree tree = new EvergreenTree(treeKey, treeName, age, cleaningDificulty, seasonOFyear);
+      Tree tree = new EvergreenTree(treeKey, treeName, age, cleaningDificulty, _seasonOfYear);
       _trees.put(treeKey, tree);
       dirty();
     }
@@ -411,7 +415,7 @@ public class Hotel implements Serializable {
         throw new DuplicateTreeKeyException(treeKey);
       }
 
-      Tree tree = new DeciduousTree(treeKey, treeName, age, cleaningDificulty, seasonOFyear);
+      Tree tree = new DeciduousTree(treeKey, treeName, age, cleaningDificulty, _seasonOfYear);
       _trees.put(treeKey, tree);
       dirty();
     }

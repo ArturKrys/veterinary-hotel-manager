@@ -9,7 +9,10 @@ public class SeasonOfYear implements Serializable{
 
   public Season getSeason() { return _currentSeason; }
 
-  public void changeSeason() { _currentSeason = _currentSeason.nextSeason(); }
+  public int changeSeason() {
+    _currentSeason = _currentSeason.nextSeason();
+    return _currentSeason.getSeasonCode();
+  }
 
   public Season getCurrentSeason() { return _currentSeason; }
 }

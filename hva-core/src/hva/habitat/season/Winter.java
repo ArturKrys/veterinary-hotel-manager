@@ -9,4 +9,5 @@ public class Winter implements Season, Serializable {
   public Season nextSeason() {return new Spring();}
   public int obtainSeasonalEffort(Tree tree) {return tree.obtainSeasonalEffortWinter();}
   public String obtainBiologicalCycle(Tree tree) {return tree.obtainByologicalCycleWinter();}
+  public int getSeasonCode() {return 3;}
 }

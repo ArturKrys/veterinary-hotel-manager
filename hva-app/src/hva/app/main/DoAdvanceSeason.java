@@ -8,11 +8,10 @@ import pt.tecnico.uilib.menus.CommandException;
 class DoAdvanceSeason extends Command<HotelManager> {
     DoAdvanceSeason(HotelManager receiver) {
         super(Label.ADVANCE_SEASON, receiver);
-	//FIXME add command fields if needed
     }
 
     @Override
     protected final void execute() {
-        //FIXME implement command
+      _display.popup(_receiver.advanceSeason());
     }
 }

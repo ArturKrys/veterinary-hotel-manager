@@ -16,6 +16,10 @@ public class HotelManager {
     /** This is the current hotel. */
     private Hotel _hotel = new Hotel();
 
+    public int advanceSeason() {
+      return _hotel.advanceSeason();
+    }
+
     /**
      * Saves the current application state to the current file (either that was
      * previously saved to, or loaded from) as binary data. Nothing is written to
