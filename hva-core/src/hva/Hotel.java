@@ -11,6 +11,7 @@ import hva.exceptions.IllegalEntryException;
 import hva.exceptions.ImportFileException;
 import hva.exceptions.NoResponsibilityException;
 import hva.exceptions.UnknownHabitatKeyException;
+import hva.exceptions.UnknownAnimalKeyException;
 
 import hva.animal.Animal;
 import hva.animal.Specie;
@@ -159,6 +160,30 @@ public class Hotel implements Serializable {
 
     public int getEmployeeSatisfaction(String key) {
       return _employees.get(key).calculateSatisfaction();
+    }
+
+    public int getAnimalSatisfaction(String Key) throws UnknownAnimalKeyException {
+      if(!_animals.containsKey(Key)){
+        throw new UnknownAnimalKeyException(Key);
+      }
+
+      return _animals.get(Key).calculateSatisfaction();
+    }
+
+    public void changeHabitatInfluence(String habitatKey, String specieKey, String influence) {
+        Habitat habitat = _habitats.get(habitatKey);
+        Specie specie = _species.get(specieKey);
+        switch (influence) {
+          case "POS":
+            habitat.addAdequacySpecie(specie, 20);
+            break;
+          case "NEG":
+            habitat.addAdequacySpecie(specie, -20);
+            break;
+          case "NEU":
+            habitat.addAdequacySpecie(specie, 0);
+            break;
+        }
     }
 
     public Collection<Habitat> getHabitats() {

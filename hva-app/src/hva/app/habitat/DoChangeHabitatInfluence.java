@@ -16,7 +16,9 @@ class DoChangeHabitatInfluence extends Command<Hotel> {
 
     @Override
     protected void execute() throws CommandException {
-        //FIXME implement command
+        _receiver.changeHabitatInfluence(stringField("key"),
+                                        stringField("speciesKey"),
+                                        stringField("influence"));
     }
 
 }

@@ -26,7 +26,7 @@ class DoRegisterEmployee extends Command<Hotel> {
             } else {
                 System.out.println("Invalid employee type");
             }
-        } catch (hva.exceptions.DuplicateEmployeeKeyException e) { 
+        } catch (hva.exceptions.DuplicateEmployeeKeyException e) {
             throw new DuplicateEmployeeKeyException(e.getKey());
         }
 

@@ -18,17 +18,27 @@ public class Animal implements Serializable{
         _habitat = habitat;
     }
 
+    public int calculateSatisfaction() {
+        //System.out.println( _habitat.obtainNumberAnimalsSameSpecie(this) + "," + _habitat.obtainNumberAnimalsDifferentSpecie(this) + "," + _habitat.getArea() + "," + _habitat.getPopulation() + "," + _habitat.obtainAdequacySpecie(_specie) + ",");
+        return Math.round(20
+                          + 3 * _habitat.obtainNumberAnimalsSameSpecie(this)
+                          - 2 * _habitat.obtainNumberAnimalsDifferentSpecie(this)
+                          + _habitat.getArea()
+                          / _habitat.getPopulation()
+                          + _habitat.obtainAdequacySpecie(_specie));
+    }
+
     /*----------- getters -----------*/
     public String getKey() { return _key; }
 
     public Habitat getHabitat() { return _habitat; }
 
+    public Specie getSpecie() { return _specie; }
+
     /*----------- setters -----------*/
     public void setHabitat (Habitat habitat){
         _habitat = habitat;
     }
-
-    public int calculateSatisfaction() {return 0;}
 
     public void registerVaccine(/*Vaccine vaccine*/){};
 
